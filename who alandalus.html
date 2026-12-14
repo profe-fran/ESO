@@ -1,0 +1,360 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Who is who in Al-Andalus? An interactive game</title>
+<meta name="claude:search" content="An interactive classroom game about the society of Al-Andalus for 12 to 13 year olds. Students explore a clickable social pyramid, guess who each character is, sort clues into the right group and answer a final quiz while collecting points. Colourful game-style look with English text and a Spanish support switch. Also known as a social pyramid explorer or history quiz game.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Lilita+One&family=Nunito+Sans:wght@400;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#17124A;--gold:#FFD23F;--cyan:#3DD6FF;--orange:#FF8A3D;--pink:#FF4D9A;--mint:#19D69A;--coral:#FF4D5E;--violet:#6A2FE0}
+*{box-sizing:border-box}
+html,body{margin:0}
+body{font-family:'Nunito Sans',Arial,sans-serif;color:#fff;min-height:100vh;background:
+ radial-gradient(rgba(255,255,255,.07) 2px,transparent 2.5px) 0 0/40px 40px,
+ radial-gradient(circle at 6% 4%,#6A2FE0 0,transparent 34%),
+ radial-gradient(circle at 98% 96%,#0AB4D6 0,transparent 36%),#17124A;background-attachment:fixed}
+h1,h2,h3{font-family:'Lilita One','Nunito Sans',Arial,sans-serif;font-weight:400;letter-spacing:.5px;margin:0}
+button{font-family:inherit;cursor:pointer}
+.es{display:none;font-style:italic;font-weight:400;opacity:.85}
+body.on-es .es{display:block}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<style>
+.top{max-width:1180px;margin:0 auto;padding:22px 20px 8px;display:flex;flex-wrap:wrap;gap:14px;align-items:center;justify-content:space-between}
+.top h1{font-size:clamp(30px,5vw,54px);text-shadow:0 5px 0 rgba(0,0,0,.28);line-height:1.05}
+.top h1 small{display:block;font-family:'Nunito Sans',Arial,sans-serif;font-size:clamp(14px,2vw,18px);font-weight:800;letter-spacing:2px;background:var(--gold);color:var(--ink);display:inline-block;padding:4px 16px;border-radius:30px;margin-bottom:10px;box-shadow:0 4px 0 rgba(0,0,0,.3)}
+.hud{display:flex;gap:12px;align-items:center;flex-wrap:wrap}
+.xp{background:#fff;color:var(--ink);border-radius:30px;padding:8px 20px;font-weight:800;box-shadow:0 5px 0 rgba(0,0,0,.3);font-size:18px}
+.xp b{font-family:'Lilita One',sans-serif;font-size:26px;font-weight:400;color:var(--violet)}
+.sw{background:var(--cyan);color:var(--ink);border:0;border-radius:30px;padding:10px 20px;font-weight:800;font-size:16px;box-shadow:0 5px 0 rgba(0,0,0,.3)}
+.sw[aria-pressed=true]{background:var(--gold)}
+.tabs{max-width:1180px;margin:8px auto 0;padding:0 20px;display:flex;gap:10px;flex-wrap:wrap}
+.tab{background:rgba(255,255,255,.12);color:#fff;border:3px solid rgba(255,255,255,.35);border-radius:22px;padding:10px 22px;font-family:'Lilita One',sans-serif;font-size:21px;letter-spacing:.5px;transition:transform .15s}
+.tab:hover{transform:translateY(-3px)}
+.tab[aria-selected=true]{background:var(--gold);color:var(--ink);border-color:#fff;box-shadow:0 6px 0 rgba(0,0,0,.3)}
+.tab i{font-style:normal;font-family:'Nunito Sans',sans-serif;font-weight:800;font-size:15px;margin-right:8px;background:var(--ink);color:var(--gold);border-radius:50%;display:inline-block;width:26px;height:26px;text-align:center;line-height:26px}
+main{max-width:1180px;margin:18px auto 60px;padding:0 20px}
+.panel{display:none}
+.panel.on{display:block;animation:pop .35s}
+@keyframes pop{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+.card{background:#fff;color:var(--ink);border-radius:30px;box-shadow:0 12px 0 rgba(0,0,0,.3);padding:26px}
+.lead{font-size:20px;margin:0 0 18px;max-width:900px}
+.lead b{color:var(--gold)}
+</style>
+<header class="top">
+ <h1><small>CLIL · 2º ESO · GEOGRAPHY AND HISTORY</small><br>Who is who in Al-Andalus?</h1>
+ <div class="hud"><div class="xp">Points <b id="xp">0</b> / 160</div><button class="sw" id="esb" aria-pressed="false">Ayuda en español: OFF</button></div>
+</header>
+<nav class="tabs" role="tablist">
+ <button class="tab" role="tab" aria-selected="true" data-p="p1"><i>1</i>Explore the pyramid</button>
+ <button class="tab" role="tab" aria-selected="false" data-p="p2"><i>2</i>Who am I?</button>
+ <button class="tab" role="tab" aria-selected="false" data-p="p3"><i>3</i>Sort the clues</button>
+ <button class="tab" role="tab" aria-selected="false" data-p="p4"><i>4</i>Final quiz</button>
+</nav>
+<main>
+
+<section class="panel on" id="p1">
+<style>
+.ex{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:26px;align-items:start}
+@media(max-width:860px){.ex{grid-template-columns:1fr}}
+.pyr{position:relative}
+.pyr svg{width:100%;height:auto;display:block;filter:drop-shadow(0 12px 0 rgba(0,0,0,.28))}
+.pyr .tier{outline:none;cursor:pointer;transition:filter .15s,transform .15s;transform-origin:center;stroke:#fff;stroke-width:5;stroke-linejoin:round}
+.pyr .tier:hover,.pyr .tier:focus{filter:brightness(1.12)}
+.pyr .tier.sel{stroke:#17124A;stroke-width:8}
+.pyr text{font-family:'Lilita One',sans-serif;fill:#17124A;pointer-events:none;text-anchor:middle}
+.brk{display:flex;gap:10px;flex-wrap:wrap;margin-top:14px}
+.brk span{font-weight:800;font-size:14px;letter-spacing:1.5px;padding:6px 16px;border-radius:24px;color:var(--ink)}
+.det{min-height:430px}
+.det .who{display:flex;gap:18px;align-items:center;margin-bottom:12px}
+.det h2{font-size:42px;color:var(--ink)}
+.det .org{font-weight:800;font-size:15px;letter-spacing:1px;padding:4px 14px;border-radius:20px;display:inline-block;margin-top:6px}
+.det p{font-size:19px;line-height:1.4;margin:10px 0}
+.det .es{color:#4A3F9E}
+.det .hint{font-size:22px;text-align:center;padding:60px 10px}
+.dhimmi{margin-top:12px;background:#EDE9FF;border-radius:18px;padding:12px 16px;font-size:16px}
+.avwrap svg{width:110px;height:128px;display:block}
+.chips2{display:flex;gap:8px;flex-wrap:wrap}
+.chips2 span{background:var(--ink);color:#fff;border-radius:18px;padding:5px 14px;font-weight:800;font-size:15px}
+</style>
+<p class="lead">Society in Al-Andalus was a <b>pyramid</b> with <b>Muslims</b> and <b>non-Muslims</b>. Tap each layer to meet the group.<span class="es">La sociedad andalusí era una pirámide con musulmanes y no musulmanes. Pulsa cada capa para conocer al grupo.</span></p>
+<div class="ex">
+ <div>
+  <div class="pyr" id="pyr"></div>
+  <div class="brk"><span style="background:var(--gold)">MUSLIM POPULATION · población musulmana</span><span style="background:var(--mint)">NON-MUSLIM POPULATION · población no musulmana</span></div>
+ </div>
+ <div class="card det" id="det"><div class="hint">Tap a layer of the pyramid to start.<span class="es">Pulsa una capa de la pirámide para empezar.</span></div></div>
+</div>
+</section>
+
+<section class="panel" id="p2">
+<style>
+.wh{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:26px;align-items:start}
+@media(max-width:860px){.wh{grid-template-columns:1fr}}
+.wh .me{text-align:center}
+.wh .me .avwrap{display:flex;justify-content:center}
+.wh .me .avwrap svg{width:190px;height:222px}
+.wh .nm{font-family:'Lilita One',sans-serif;font-size:36px;margin:8px 0}
+.wh .clue{font-size:22px;line-height:1.4;background:#F3F0FF;border-radius:20px;padding:16px 20px;margin:10px 0}
+.opts{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+@media(max-width:520px){.opts{grid-template-columns:1fr}}
+.opt{border:0;border-radius:22px;padding:16px 14px;font-family:'Lilita One',sans-serif;font-size:24px;color:var(--ink);box-shadow:0 7px 0 rgba(0,0,0,.28);transition:transform .12s}
+.opt small{display:block;font-family:'Nunito Sans',sans-serif;font-size:14px;font-weight:700}
+.opt:hover:not(:disabled){transform:translateY(-3px)}
+.opt:disabled{opacity:.45;box-shadow:none}
+.opt.right{opacity:1!important;outline:6px solid var(--ink)}
+.opt.bad{animation:shake .4s}
+@keyframes shake{25%{transform:translateX(-8px)}75%{transform:translateX(8px)}}
+.fb{min-height:64px;margin-top:16px;font-size:19px;font-weight:700}
+.nx{margin-top:10px;background:var(--violet);color:#fff;border:0;border-radius:26px;padding:12px 28px;font-family:'Lilita One',sans-serif;font-size:22px;box-shadow:0 6px 0 rgba(0,0,0,.3)}
+.prog{height:14px;background:#E4DEFF;border-radius:10px;overflow:hidden;margin-bottom:16px}
+.prog i{display:block;height:100%;background:var(--violet);width:0;transition:width .4s}
+</style>
+<p class="lead">Read the clue and guess <b>who</b> is talking. You get <b>10 points</b> for each correct first try.<span class="es">Lee la pista y adivina quién habla. 10 puntos por cada acierto a la primera.</span></p>
+<div class="card" id="whc"></div>
+</section>
+
+<section class="panel" id="p3">
+<style>
+.so{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.25fr);gap:24px;align-items:start}
+@media(max-width:900px){.so{grid-template-columns:1fr}}
+.pool{display:flex;flex-direction:column;gap:12px;min-height:200px}
+.cl{background:#fff;color:var(--ink);border:4px solid transparent;border-radius:20px;padding:14px 16px;font-size:18px;line-height:1.35;text-align:left;box-shadow:0 6px 0 rgba(0,0,0,.28);font-weight:700;transition:transform .12s}
+.cl:hover{transform:translateY(-2px)}
+.cl.pick{border-color:var(--gold);background:#FFF6CC;transform:scale(1.02)}
+.cl.bad{animation:shake .4s}
+.cl .es{color:#4A3F9E;font-size:15px;font-weight:400}
+.bx{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+@media(max-width:560px){.bx{grid-template-columns:1fr}}
+.box{border:0;border-radius:24px;padding:14px;text-align:left;color:var(--ink);box-shadow:0 8px 0 rgba(0,0,0,.28);min-height:150px;transition:transform .12s}
+.box:hover{transform:translateY(-3px)}
+.box h3{font-size:25px;display:flex;align-items:center;gap:8px}
+.box h3 .avwrap svg{width:42px;height:50px;display:block}
+.box h3 small{font-family:'Nunito Sans',sans-serif;font-size:13px;font-weight:700;display:block}
+.box ul{margin:8px 0 0;padding-left:18px;font-size:14px;font-weight:700;line-height:1.3}
+.box.over{outline:6px dashed var(--ink)}
+.tip{margin:12px 0 0;font-weight:700}
+</style>
+<p class="lead">Tap a clue card, then tap the group it belongs to (or drag it). <b>5 points</b> for each clue you place right the first time.<span class="es">Pulsa una pista y luego el grupo al que pertenece (o arrástrala). 5 puntos por cada acierto a la primera.</span></p>
+<div class="so">
+ <div><h2 style="font-size:28px;margin-bottom:12px">Clues <span id="left" style="color:var(--gold)"></span></h2><div class="pool" id="pool"></div></div>
+ <div><h2 style="font-size:28px;margin-bottom:12px">Groups</h2><div class="bx" id="bx"></div><p class="tip" id="stip"></p></div>
+</div>
+</section>
+
+<section class="panel" id="p4">
+<style>
+.qz .q{font-family:'Lilita One',sans-serif;font-size:30px;line-height:1.15;margin:8px 0 6px}
+.qz .qo{display:grid;gap:12px;margin:16px 0}
+.qo button{background:#F3F0FF;color:var(--ink);border:4px solid transparent;border-radius:20px;padding:14px 18px;font-size:19px;font-weight:700;text-align:left;box-shadow:0 5px 0 rgba(0,0,0,.2)}
+.qo button:hover:not(:disabled){border-color:var(--violet)}
+.qo button.ok{background:#C8FBE8;border-color:var(--mint)}
+.qo button.no{background:#FFD9DE;border-color:var(--coral)}
+.qo .es{font-size:14px;color:#4A3F9E;font-weight:400}
+.ex2{font-size:18px;font-weight:700;min-height:50px}
+.res{text-align:center;padding:20px 0}
+.res h2{font-size:56px;color:var(--violet)}
+.res .big{font-family:'Lilita One',sans-serif;font-size:90px;color:var(--ink);line-height:1}
+.badge{display:inline-block;margin:14px 0;background:var(--gold);color:var(--ink);font-family:'Lilita One',sans-serif;font-size:34px;padding:8px 30px;border-radius:40px;box-shadow:0 7px 0 rgba(0,0,0,.28)}
+</style>
+<div class="card qz" id="qzc"></div>
+</section>
+</main>
+
+<script>
+/* ---------- data ---------- */
+const G={
+ arabs:{n:'Arabs',es:'Árabes',c:'#FFD23F',side:'Muslim',org:'From the East · de Oriente',
+  en:'They came from the East and led the conquest of the Peninsula. They were an aristocracy: they controlled political power and most of the land and wealth.',
+  esx:'Procedían de Oriente y dirigieron la conquista. Era una aristocracia que controlaba el poder político y la mayor parte de la tierra y la riqueza.',
+  kw:['Conquest','Power','Land and wealth']},
+ berbers:{n:'Berbers',es:'Bereberes',c:'#3DD6FF',side:'Muslim',org:'From North Africa · del norte de África',
+  en:'They came from North Africa and took part in the conquest. They received the less fertile lands and were kept away from power.',
+  esx:'Procedían del norte de África y participaron en la conquista. Recibieron las tierras menos fértiles y fueron apartados del poder.',
+  kw:['Conquest','Poor land','Far from power']},
+ muladis:{n:'Muladíes',es:'Muladíes',c:'#FF8A3D',side:'Muslim',org:'Born in Hispania · de la Península',
+  en:'They were the majority of the population. They were former Christians who had converted to Islam.',
+  esx:'Constituían la mayoría de la población. Eran antiguos cristianos que se habían convertido al islam.',
+  kw:['Majority','Converts','Former Christians']},
+ mozarabs:{n:'Mozarabs',es:'Mozárabes',c:'#FF4D9A',side:'Non-Muslim',org:'Christians · cristianos',
+  en:'Christians living under Muslim rule. Their number fell: many converted to Islam and others emigrated to the Christian kingdoms.',
+  esx:'Cristianos que vivían bajo dominio musulmán. Su número fue disminuyendo: muchos se convirtieron al islam y otros emigraron a los reinos cristianos.',
+  kw:['Christians','Dhimmis','Taxes']},
+ jews:{n:'Jews',es:'Judíos',c:'#19D69A',side:'Non-Muslim',org:'Jewish community · comunidad judía',
+  en:'They worked in trade, loans, crafts and cultural activities. They lived in the cities and had a notable influence. They had their own quarter, the judería, and prayed in synagogues.',
+  esx:'Se dedicaban al comercio, al préstamo y a actividades artesanales y culturales. Vivían en las ciudades y tuvieron una notable influencia. Tenían su propio barrio, la judería, y practicaban su culto en sinagogas.',
+  kw:['Trade and loans','Judería','Synagogues']}
+};
+const ORDER=['arabs','berbers','muladis','mozarabs','jews'];
+const DH='Christians and Jews were <b>dhimmis</b>: non-Muslims who could practise their religion in exchange for paying taxes.<span class="es">Cristianos y judíos eran dimmíes: no musulmanes que podían practicar su religión a cambio de pagar tributos.</span>';
+const t=(a,b)=>`${a}<span class="es">${b}</span>`;
+
+/* ---------- avatars (simple SVG people) ---------- */
+function av(id){
+ const sk='#E8B48A',dk='#17124A';
+ const bodies={
+  arabs:`<path d="M20 140 Q22 92 60 88 Q98 92 100 140Z" fill="#FFD23F" stroke="${dk}" stroke-width="4"/><path d="M44 96 L60 120 L76 96" fill="none" stroke="${dk}" stroke-width="4"/><circle cx="60" cy="108" r="5" fill="#fff" stroke="${dk}" stroke-width="3"/>`,
+  berbers:`<path d="M20 140 Q22 92 60 88 Q98 92 100 140Z" fill="#3A62D8" stroke="${dk}" stroke-width="4"/><path d="M40 100 Q60 112 80 100" fill="none" stroke="#fff" stroke-width="4"/>`,
+  muladis:`<path d="M20 140 Q22 92 60 88 Q98 92 100 140Z" fill="#8BC34A" stroke="${dk}" stroke-width="4"/><rect x="40" y="104" width="40" height="8" fill="#6B8E23" stroke="${dk}" stroke-width="3"/>`,
+  mozarabs:`<path d="M20 140 Q22 92 60 88 Q98 92 100 140Z" fill="#E0453F" stroke="${dk}" stroke-width="4"/><rect x="57" y="98" width="6" height="22" fill="#FFD23F" stroke="${dk}" stroke-width="2"/><rect x="50" y="104" width="20" height="6" fill="#FFD23F" stroke="${dk}" stroke-width="2"/>`,
+  jews:`<path d="M20 140 Q22 92 60 88 Q98 92 100 140Z" fill="#1FA98B" stroke="${dk}" stroke-width="4"/><rect x="44" y="104" width="32" height="24" rx="3" fill="#FFF3C4" stroke="${dk}" stroke-width="3"/><path d="M50 112 H70 M50 119 H66" stroke="${dk}" stroke-width="3"/>`};
+ const heads={
+  arabs:`<path d="M26 52 Q26 14 60 14 Q94 14 94 52 L94 62 Q76 54 60 54 Q44 54 26 62Z" fill="#fff" stroke="${dk}" stroke-width="4"/><path d="M30 34 Q60 44 90 34" fill="none" stroke="#17124A" stroke-width="6"/>`,
+  berbers:`<path d="M26 40 Q26 12 60 12 Q94 12 94 40 L94 74 Q60 86 26 74Z" fill="#3A62D8" stroke="${dk}" stroke-width="4"/><rect x="34" y="40" width="52" height="12" rx="6" fill="${sk}"/>`,
+  muladis:`<path d="M34 42 Q36 18 60 18 Q84 18 86 42Z" fill="#fff" stroke="${dk}" stroke-width="4"/>`,
+  mozarabs:`<path d="M32 46 Q30 14 60 14 Q90 14 88 46 Q80 28 60 28 Q40 28 32 46Z" fill="#6B3E1F" stroke="${dk}" stroke-width="4"/>`,
+  jews:`<path d="M38 38 Q40 20 60 20 Q80 20 82 38Z" fill="#17124A" stroke="${dk}" stroke-width="4"/>`};
+ const face=id==='berbers'?'':`<ellipse cx="60" cy="52" rx="26" ry="30" fill="${sk}" stroke="${dk}" stroke-width="4"/>`;
+ const beard=(id==='arabs'||id==='jews')?`<path d="M38 60 Q60 96 82 60 Q60 72 38 60Z" fill="#3B2A1A" opacity=".85"/>`:'';
+ const eyes=`<circle cx="49" cy="52" r="3.5" fill="${dk}"/><circle cx="71" cy="52" r="3.5" fill="${dk}"/><path d="M52 66 Q60 72 68 66" fill="none" stroke="${dk}" stroke-width="3" stroke-linecap="round"/>`;
+ return `<svg viewBox="0 0 120 140" role="img" aria-label="${G[id].n}">${bodies[id]}${face}${id==='berbers'?'':beard}${id==='berbers'?'':heads[id]}${id==='berbers'?heads[id]+eyes:eyes}</svg>`;
+}
+
+/* ---------- panel 1: pyramid ---------- */
+(function(){
+ const W=600,H=420,ax=300,y0=14,y3=404,hw=y=>272*(y-y0)/(y3-y0);
+ const tiers=[['arabs',14,104],['berbers',104,196],['muladis',196,288]];
+ let s=`<svg viewBox="0 0 ${W} ${H}" role="group" aria-label="Social pyramid of Al-Andalus">`;
+ const pts=(a,b)=>`${ax-hw(a)},${a} ${ax+hw(a)},${a} ${ax+hw(b)},${b} ${ax-hw(b)},${b}`;
+ tiers.forEach(([id,a,b],i)=>{
+  const poly=i===0?`${ax},${a} ${ax+hw(b)},${b} ${ax-hw(b)},${b}`:pts(a,b);
+  s+=`<polygon class="tier" tabindex="0" data-g="${id}" points="${poly}" fill="${G[id].c}"/>`;
+  const ty=i===0?b-16:(a+b)/2+8;
+  s+=`<text x="${ax}" y="${ty}" font-size="${i===0?26:34}">${G[id].n}</text>`;
+ });
+ const a=288,b=404,mid=ax;
+ s+=`<polygon class="tier" tabindex="0" data-g="jews" points="${ax-hw(a)},${a} ${mid},${a} ${mid},${b} ${ax-hw(b)},${b}" fill="${G.jews.c}"/>`;
+ s+=`<polygon class="tier" tabindex="0" data-g="mozarabs" points="${mid},${a} ${ax+hw(a)},${a} ${ax+hw(b)},${b} ${mid},${b}" fill="${G.mozarabs.c}"/>`;
+ s+=`<text x="${ax-85}" y="${(a+b)/2+8}" font-size="32">Jews</text><text x="${ax+88}" y="${(a+b)/2+8}" font-size="32">Mozarabs</text>`;
+ s+='</svg>';
+ document.getElementById('pyr').innerHTML=s;
+ const show=id=>{
+  const g=G[id];
+  document.querySelectorAll('#pyr .tier').forEach(e=>e.classList.toggle('sel',e.dataset.g===id));
+  document.getElementById('det').innerHTML=`<div class="who"><div class="avwrap">${av(id)}</div><div><h2>${g.n}<span class="es" style="font-size:22px">${g.es}</span></h2><span class="org" style="background:${g.c}">${g.org}</span></div></div>
+  <p>${t(g.en,g.esx)}</p><div class="chips2">${g.kw.map(k=>`<span>${k}</span>`).join('')}</div>
+  ${g.side==='Non-Muslim'&&id!=='x'?`<div class="dhimmi">${DH}</div>`:''}`;
+ };
+ document.querySelectorAll('#pyr .tier').forEach(e=>{
+  e.addEventListener('click',()=>{show(e.dataset.g);award('ex_'+e.dataset.g,0)});
+  e.addEventListener('keydown',ev=>{if(ev.key==='Enter'||ev.key===' '){ev.preventDefault();show(e.dataset.g)}});
+ });
+})();
+
+/* ---------- points ---------- */
+const got={};let xp=0;
+function award(key,n){ if(got[key]!==undefined) return; got[key]=n; xp+=n; document.getElementById('xp').textContent=xp; }
+function rank(p){return p>=140?['Master historian','Maestro historiador']:p>=100?['Expert historian','Historiador experto']:p>=60?['Apprentice historian','Historiador aprendiz']:['Young explorer','Joven explorador']}
+
+/* ---------- panel 2: who am I ---------- */
+const WH=[
+ {g:'berbers',nm:'Zaida',clue:'My family crossed the sea from North Africa to fight in the conquest. Now our land is poor and the rulers keep us away from power.',es:'Mi familia cruzó el mar desde el norte de África para luchar en la conquista. Ahora nuestras tierras son pobres y los gobernantes nos apartan del poder.'},
+ {g:'jews',nm:'Samuel',clue:'I live in the city, in the judería. I trade and lend money, and on Saturday I pray in the synagogue.',es:'Vivo en la ciudad, en la judería. Comercio y presto dinero, y el sábado rezo en la sinagoga.'},
+ {g:'muladis',nm:'Omar',clue:'My grandfather was a Christian called Pedro. Today my family is Muslim. People like us are the majority!',es:'Mi abuelo era un cristiano llamado Pedro. Hoy mi familia es musulmana. ¡Los que somos como nosotros somos la mayoría!'},
+ {g:'arabs',nm:'Khalid',clue:'My ancestors came from the East and led the conquest. My family controls politics and owns lots of land and wealth.',es:'Mis antepasados vinieron de Oriente y dirigieron la conquista. Mi familia controla la política y posee mucha tierra y riqueza.'},
+ {g:'mozarabs',nm:'Isidro',clue:'I am a Christian in a Muslim city. I can keep my faith if I pay taxes. Some neighbours are converting, and others are leaving for the north.',es:'Soy cristiano en una ciudad musulmana. Puedo mantener mi fe si pago tributos. Algunos vecinos se convierten y otros se van al norte.'}
+];
+const whc=document.getElementById('whc');let wi=0,wtry=0,wdone=false;
+function whRender(){
+ const q=WH[wi];wtry=0;wdone=false;
+ whc.innerHTML=`<div class="prog"><i style="width:${wi/WH.length*100}%"></i></div>
+ <div class="wh"><div class="me"><div class="avwrap">${av(q.g)}</div><div class="nm">${q.nm}</div></div>
+ <div><h2 style="font-size:26px;color:var(--violet)">Who am I? ${wi+1}/${WH.length}</h2><div class="clue">${t(q.clue,q.es)}</div>
+ <div class="opts">${ORDER.map(id=>`<button class="opt" data-g="${id}" style="background:${G[id].c}">${G[id].n}<small>${G[id].es}</small></button>`).join('')}</div>
+ <div class="fb" id="wfb"></div><div id="wnx"></div></div></div>`;
+ whc.querySelectorAll('.opt').forEach(b=>b.addEventListener('click',()=>{
+  if(wdone) return; const ok=b.dataset.g===q.g; wtry++;
+  if(ok){wdone=true;award('wh'+wi,wtry===1?10:0);b.classList.add('right');
+   whc.querySelectorAll('.opt').forEach(x=>{if(x!==b)x.disabled=true});
+   document.getElementById('wfb').innerHTML=`<div style="color:#0E8F63">Correct! ${wtry===1?'+10 points':'(no points this time)'}</div>${t(G[q.g].en,G[q.g].esx)}`;
+   document.getElementById('wnx').innerHTML=`<button class="nx" id="nxb">${wi<WH.length-1?'Next character':'Finish'}</button>`;
+   document.getElementById('nxb').onclick=()=>{ if(wi<WH.length-1){wi++;whRender()}else whEnd() };
+  } else {b.classList.add('bad');b.disabled=true;setTimeout(()=>b.classList.remove('bad'),400);document.getElementById('wfb').innerHTML=`<div style="color:#C62F3F">Not this one. Read the clue again!</div>${t('Hint: think about where the person comes from and what they do.','Pista: piensa en el origen de la persona y a qué se dedica.')}`}
+ }));
+}
+function whEnd(){whc.innerHTML=`<div class="res"><h2>Well done!</h2><p style="font-size:20px">You met all the characters. Now try to sort the clues.<span class="es">Ya conoces a todos los personajes. Ahora ordena las pistas.</span></p><button class="nx" id="go3">Go to the sorting game</button> <button class="nx" id="again" style="background:var(--cyan);color:var(--ink)">Play again</button></div>`;
+ document.getElementById('go3').onclick=()=>show('p3');document.getElementById('again').onclick=()=>{wi=0;whRender()}}
+whRender();
+
+/* ---------- panel 3: sort ---------- */
+const CL=[
+ ['arabs','My ancestors came from the East and led the conquest.','Mis antepasados vinieron de Oriente y dirigieron la conquista.'],
+ ['arabs','I belong to the aristocracy: I hold power, land and wealth.','Pertenezco a la aristocracia: tengo poder, tierra y riqueza.'],
+ ['berbers','My family came from North Africa and fought in the conquest.','Mi familia vino del norte de África y luchó en la conquista.'],
+ ['berbers','We received the less fertile lands and we are kept away from power.','Recibimos las tierras menos fértiles y nos apartan del poder.'],
+ ['muladis','We are the majority of the population.','Somos la mayoría de la población.'],
+ ['muladis','My family used to be Christian, but we converted to Islam.','Mi familia era cristiana, pero nos convertimos al islam.'],
+ ['mozarabs','I am a Christian under Muslim rule. I pay taxes to practise my religion.','Soy cristiano bajo dominio musulmán. Pago tributos para practicar mi religión.'],
+ ['mozarabs','Many in my community are converting to Islam or leaving for the Christian kingdoms.','Muchos de mi comunidad se convierten al islam o se marchan a los reinos cristianos.'],
+ ['jews','I trade and lend money in the city, and I do crafts too.','Comercio y presto dinero en la ciudad, y también hago artesanía.'],
+ ['jews','I live in the judería and I pray in the synagogue.','Vivo en la judería y rezo en la sinagoga.']
+];
+let sel=null;const placed={};
+function soRender(){
+ const pool=document.getElementById('pool');
+ const order=CL.map((c,i)=>i).sort((a,b)=>((a*7)%10)-((b*7)%10));
+ pool.innerHTML=order.filter(i=>!(i in placed)).map(i=>`<button class="cl${sel===i?' pick':''}" draggable="true" data-i="${i}">${t(CL[i][1],CL[i][2])}</button>`).join('');
+ document.getElementById('left').textContent='('+(CL.length-Object.keys(placed).length)+' left)';
+ document.getElementById('bx').innerHTML=ORDER.map(id=>`<button class="box" data-g="${id}" style="background:${G[id].c}"><h3><span class="avwrap">${av(id)}</span><span>${G[id].n}<small>${G[id].es}</small></span></h3><ul>${Object.keys(placed).filter(i=>CL[i][0]===id).map(i=>`<li>${CL[i][1]}</li>`).join('')}</ul></button>`).join('');
+ pool.querySelectorAll('.cl').forEach(b=>{
+  b.onclick=()=>{sel=sel===+b.dataset.i?null:+b.dataset.i;soRender()};
+  b.ondragstart=e=>{e.dataTransfer.setData('text/plain',b.dataset.i);sel=+b.dataset.i};
+ });
+ document.querySelectorAll('#bx .box').forEach(bx=>{
+  bx.onclick=()=>drop(bx.dataset.g);
+  bx.ondragover=e=>{e.preventDefault();bx.classList.add('over')};
+  bx.ondragleave=()=>bx.classList.remove('over');
+  bx.ondrop=e=>{e.preventDefault();const i=+e.dataTransfer.getData('text/plain');sel=i;drop(bx.dataset.g)};
+ });
+ const tip=document.getElementById('stip');
+ if(Object.keys(placed).length===CL.length){tip.innerHTML=`<div style="color:var(--gold)">All clues sorted! You have <b>${xp}</b> points so far.</div>${t('Go to the final quiz.','Pasa al cuestionario final.')}`}
+}
+const tries={};
+function drop(g){
+ const tip=document.getElementById('stip');
+ if(sel===null){tip.innerHTML=t('First tap a clue card.','Primero pulsa una pista.');return}
+ const i=sel;
+ if(CL[i][0]===g){award('so'+i,tries[i]?0:5);placed[i]=1;sel=null;tip.innerHTML='<span style="color:var(--mint)">Correct!</span>'+(tries[i]?'':' +5 points');soRender()}
+ else{tries[i]=1;tip.innerHTML=`<div style="color:var(--coral)">Not that group.</div>${t('Think: where do they come from? What do they do?','Piensa: ¿de dónde vienen? ¿a qué se dedican?')}`;
+  const el=document.querySelector(`.cl[data-i="${i}"]`);if(el){el.classList.add('bad');setTimeout(()=>el.classList.remove('bad'),400)}}
+}
+soRender();
+
+/* ---------- panel 4: quiz ---------- */
+const Q=[
+ ['Which group controlled political power and most of the land?',['Arabs','Berbers','Muladíes'],0,'The Arabs were an aristocracy with power, land and wealth.','Los árabes eran una aristocracia con poder, tierra y riqueza.'],
+ ['Which group was the majority of the population?',['Arabs','Muladíes','Mozarabs'],1,'The muladíes: former Christians who had converted to Islam.','Los muladíes: antiguos cristianos convertidos al islam.'],
+ ['Why did the Berbers receive poorer land?',['They had less fertile lands and were kept away from power','They did not take part in the conquest','They were all Christians'],0,'They fought in the conquest but got the less fertile lands.','Participaron en la conquista pero recibieron las tierras menos fértiles.'],
+ ['What did the dhimmis pay to practise their religion?',['Swords','Taxes','Olive oil only'],1,'Dhimmis could keep their religion in exchange for paying taxes.','Los dimmíes podían mantener su religión a cambio de pagar tributos.'],
+ ['What happened to the Mozarabs over time?',['They became the majority','Many converted to Islam or emigrated north','They ruled the cities'],1,'Their number fell: many converted and others went to the Christian kingdoms.','Su número disminuyó: muchos se convirtieron y otros se fueron a los reinos cristianos.'],
+ ['What was the judería?',['A Jewish quarter in the city','A mosque','A farm field'],0,'The judería was the Jewish quarter, with synagogues.','La judería era el barrio judío, con sinagogas.']
+];
+const qzc=document.getElementById('qzc');let qi=0,qt=0;
+function qzRender(){
+ if(qi>=Q.length){const [r,re]=rank(xp);qzc.innerHTML=`<div class="res"><h2>Quiz finished!</h2><div class="big">${xp}</div><div style="font-weight:800">points out of 160</div><div class="badge">${r}</div>${t('','Tu rango: '+re)}<p style="font-size:19px">Show this screen to your teacher. Can you reach 160 next time?<span class="es">Enseña esta pantalla a tu profesor. ¿Puedes llegar a 160 la próxima vez?</span></p><button class="nx" id="rs">Play everything again</button></div>`;
+  document.getElementById('rs').onclick=()=>location.reload();return}
+ const q=Q[qi];qt=0;
+ qzc.innerHTML=`<div class="prog"><i style="width:${qi/Q.length*100}%"></i></div><h2 style="font-size:24px;color:var(--violet)">Question ${qi+1}/${Q.length}</h2><div class="q">${q[0]}</div><div class="qo">${q[1].map((o,k)=>`<button data-k="${k}">${o}</button>`).join('')}</div><div class="ex2" id="qex"></div><div id="qnx"></div>`;
+ qzc.querySelectorAll('.qo button').forEach(b=>b.addEventListener('click',()=>{
+  const k=+b.dataset.k;qt++;
+  if(k===q[2]){b.classList.add('ok');award('q'+qi,qt===1?10:0);qzc.querySelectorAll('.qo button').forEach(x=>x.disabled=true);
+   document.getElementById('qex').innerHTML=`<span style="color:#0E8F63">Correct! ${qt===1?'+10 points':''}</span> ${t(q[3],q[4])}`;
+   document.getElementById('qnx').innerHTML=`<button class="nx" id="qn">${qi<Q.length-1?'Next question':'See my result'}</button>`;
+   document.getElementById('qn').onclick=()=>{qi++;qzRender()};
+  }else{b.classList.add('no');b.disabled=true;document.getElementById('qex').innerHTML='<span style="color:#C62F3F">Try again!</span>'}
+ }));
+}
+qzRender();
+
+/* ---------- tabs and ES switch ---------- */
+function show(p){document.querySelectorAll('.panel').forEach(e=>e.classList.toggle('on',e.id===p));document.querySelectorAll('.tab').forEach(e=>e.setAttribute('aria-selected',e.dataset.p===p));window.scrollTo({top:0,behavior:'smooth'})}
+document.querySelectorAll('.tab').forEach(b=>b.addEventListener('click',()=>show(b.dataset.p)));
+const esb=document.getElementById('esb');
+esb.addEventListener('click',()=>{const on=!document.body.classList.contains("on-es");document.body.classList.toggle("on-es",on);esb.setAttribute('aria-pressed',on);esb.textContent='Ayuda en español: '+(on?'ON':'OFF')});
+</script>
+</body>
+</html>
