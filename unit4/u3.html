@@ -1,0 +1,387 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>The city in Al-Andalus: interactive map</title>
+<meta name="claude:search" content="An interactive classroom tool about the Andalusi city for 12 to 13 year olds, made for a touch screen. Students tap an illustrated map of a walled medina to discover the alcázar, mosque, market, baths and more, then play a mystery mode, a sorting game, an Andalusi house plan and a quiz. Colourful game-style look in English with a Spanish support switch. Also known as a medieval city explorer.">
+<link href="https://fonts.googleapis.com/css2?family=Lilita+One&family=Nunito+Sans:wght@400;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#17124A;--gold:#FFD23F;--cyan:#3DD6FF;--orange:#FF8A3D;--pink:#FF4D9A;--mint:#19D69A;--coral:#FF4D5E;--violet:#6A2FE0}
+*{box-sizing:border-box}
+html,body{margin:0}
+body{font-family:'Nunito Sans',Arial,sans-serif;color:#fff;min-height:100vh;background:
+ radial-gradient(rgba(255,255,255,.07) 2px,transparent 2.5px) 0 0/40px 40px,
+ radial-gradient(circle at 6% 4%,#6A2FE0 0,transparent 34%),
+ radial-gradient(circle at 98% 96%,#0AB4D6 0,transparent 36%),#17124A;background-attachment:fixed}
+h1,h2,h3{font-family:'Lilita One','Nunito Sans',Arial,sans-serif;font-weight:400;letter-spacing:.5px;margin:0}
+button{font-family:inherit;cursor:pointer}
+.es{display:none;font-style:italic;font-weight:400;opacity:.9}
+body.on-es .es{display:block}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+<style>
+.lp-card{background:#fff;color:#17124A;border-radius:30px;box-shadow:0 12px 0 rgba(0,0,0,.3);padding:24px;max-width:1100px}
+.lp-lead{font-size:20px;margin:0 0 16px;max-width:980px;color:#fff}
+.lp-lead b{color:#FFD23F}
+.lp-lead .es{color:#fff}
+.lp-btn{background:#3DD6FF;color:#17124A;border:0;border-radius:24px;padding:12px 24px;font-family:'Lilita One',sans-serif;font-size:22px;box-shadow:0 6px 0 rgba(0,0,0,.3);cursor:pointer}
+.lp-btn.v{background:#6A2FE0;color:#fff}
+.lp-msg{font-weight:800;font-size:20px;min-height:30px;margin:10px 0}
+.lp-bar{display:flex;gap:14px;align-items:center;flex-wrap:wrap;margin-bottom:12px;font-family:'Lilita One',sans-serif;font-size:24px}
+.lp-bar{color:#fff}.lp-bar b{color:#FFD23F}.lp-card .lp-bar{color:#17124A}.lp-card .lp-bar b{color:#6A2FE0}
+.lp-es{display:none;font-style:italic;font-weight:400;opacity:.9}
+body.on-es .lp-es{display:block}
+@keyframes lpshake{25%{transform:translateX(-8px)}75%{transform:translateX(8px)}}
+.lp-shake{animation:lpshake .4s}
+
+.wd{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin:14px 0}
+.wd .sl{width:54px;height:62px;border-radius:14px;border:4px dashed #B9A9F0;display:flex;align-items:center;justify-content:center;font-family:'Lilita One',sans-serif;font-size:34px;color:#6A2FE0}
+.wd .sl.f{border-style:solid;border-color:#6A2FE0;background:#F3F0FF}
+.wd button.tl{width:54px;height:62px;border-radius:14px;border:0;background:#FFD23F;font-family:'Lilita One',sans-serif;font-size:32px;color:#17124A;box-shadow:0 5px 0 rgba(0,0,0,.28);cursor:pointer}
+.wd button.tl:disabled{opacity:.25}
+.hint{text-align:center;font-size:22px;font-weight:800}
+.hint .es{color:#4A3F9E}
+</style></head>
+<body>
+<style>
+.top{max-width:1240px;margin:0 auto;padding:20px 20px 6px;display:flex;flex-wrap:wrap;gap:14px;align-items:center;justify-content:space-between}
+.top h1{font-size:clamp(30px,5vw,52px);text-shadow:0 5px 0 rgba(0,0,0,.28);line-height:1.05}
+.pill{display:inline-block;background:var(--gold);color:var(--ink);font-family:'Nunito Sans',sans-serif;font-weight:800;letter-spacing:2px;font-size:15px;padding:4px 16px;border-radius:30px;margin-bottom:10px;box-shadow:0 4px 0 rgba(0,0,0,.3)}
+.sw{background:var(--cyan);color:var(--ink);border:0;border-radius:30px;padding:12px 22px;font-weight:800;font-size:17px;box-shadow:0 5px 0 rgba(0,0,0,.3)}
+.sw[aria-pressed=true]{background:var(--gold)}
+.tabs{max-width:1240px;margin:8px auto 0;padding:0 20px;display:flex;gap:10px;flex-wrap:wrap}
+.tab{background:rgba(255,255,255,.12);color:#fff;border:3px solid rgba(255,255,255,.35);border-radius:22px;padding:10px 22px;font-family:'Lilita One',sans-serif;font-size:21px;letter-spacing:.5px}
+.tab[aria-selected=true]{background:var(--gold);color:var(--ink);border-color:#fff;box-shadow:0 6px 0 rgba(0,0,0,.3)}
+.tab i{font-style:normal;font-family:'Nunito Sans',sans-serif;font-weight:800;font-size:15px;margin-right:8px;background:var(--ink);color:var(--gold);border-radius:50%;display:inline-block;width:26px;height:26px;text-align:center;line-height:26px}
+main{max-width:1240px;margin:16px auto 60px;padding:0 20px}
+.panel{display:none}
+.panel.on{display:block;animation:pop .35s}
+@keyframes pop{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+.card{background:#fff;color:var(--ink);border-radius:30px;box-shadow:0 12px 0 rgba(0,0,0,.3);padding:24px}
+.lead{font-size:20px;margin:0 0 16px;max-width:980px}
+.lead b{color:var(--gold)}
+.nx{margin-top:10px;background:var(--violet);color:#fff;border:0;border-radius:26px;padding:12px 28px;font-family:'Lilita One',sans-serif;font-size:22px;box-shadow:0 6px 0 rgba(0,0,0,.3)}
+.shake{animation:shake .4s}
+@keyframes shake{25%{transform:translateX(-8px)}75%{transform:translateX(8px)}}
+</style>
+<header class="top">
+ <h1><span class="pill">CLIL · 2º ESO · GEOGRAPHY AND HISTORY</span><br>The city in Al-Andalus</h1>
+ <button class="sw" id="esb" aria-pressed="false">Ayuda en español: OFF</button>
+</header>
+<nav class="tabs" role="tablist">
+ <button class="tab" role="tab" aria-selected="true" data-p="p1"><i>1</i>The medina map</button>
+ <button class="tab" role="tab" aria-selected="false" data-p="p2"><i>2</i>Inside or outside?</button>
+ <button class="tab" role="tab" aria-selected="false" data-p="p3"><i>3</i>An Andalusi house</button>
+ <button class="tab" role="tab" aria-selected="false" data-p="p4"><i>4</i>Quiz</button>
+ <button class="tab" role="tab" aria-selected="false" data-p="pgame"><i>5</i>Let's play!</button>
+</nav>
+<main>
+
+<section class="panel on" id="p1">
+<style>
+.facts{display:flex;gap:12px;flex-wrap:wrap;margin-bottom:14px}
+.facts div{background:rgba(255,255,255,.14);border:3px solid rgba(255,255,255,.3);border-radius:20px;padding:10px 18px;font-weight:800;font-size:16px}
+.facts b{font-family:'Lilita One',sans-serif;font-weight:400;font-size:30px;color:var(--gold);display:block;line-height:1}
+.mp{display:grid;grid-template-columns:minmax(0,1.55fr) minmax(0,1fr);gap:22px;align-items:start}
+@media(max-width:940px){.mp{grid-template-columns:1fr}}
+.mapw{background:#fff;border-radius:30px;box-shadow:0 12px 0 rgba(0,0,0,.3);padding:10px}
+.mapw svg{width:100%;height:auto;display:block;border-radius:22px}
+.hs{cursor:pointer}
+.hs circle{stroke:#17124A;stroke-width:4;transition:transform .15s}
+.hs text{font-family:'Lilita One',sans-serif;fill:#17124A;text-anchor:middle;pointer-events:none}
+.hs .lb{font-size:19px;paint-order:stroke;stroke:#fff;stroke-width:5px;stroke-linejoin:round}
+.hs:hover circle,.hs:focus circle{transform:scale(1.18);transform-box:fill-box;transform-origin:center}
+.hs.sel circle{stroke:#FF4D5E;stroke-width:7}
+.hs:focus{outline:none}
+.mys .lb{display:none}
+.pls{animation:pls 1s 3}
+@keyframes pls{50%{filter:brightness(1.5) drop-shadow(0 0 14px #FFD23F)}}
+.ctl{display:flex;flex-wrap:wrap;gap:10px;margin-top:14px}
+.ctl button{border:0;border-radius:24px;padding:10px 18px;font-weight:800;font-size:16px;color:var(--ink);background:var(--cyan);box-shadow:0 5px 0 rgba(0,0,0,.3)}
+.ctl button[aria-pressed=true]{background:var(--gold)}
+.dt{min-height:360px}
+.dt h2{font-size:40px;color:var(--ink)}
+.dt h2 .es{font-size:22px;color:#4A3F9E}
+.dt .tg{display:inline-block;font-weight:800;font-size:14px;letter-spacing:1.5px;padding:4px 14px;border-radius:20px;margin:8px 0}
+.dt p{font-size:20px;line-height:1.4;margin:8px 0}
+.dt .es{color:#4A3F9E}
+.dt .hint{text-align:center;font-size:22px;padding:60px 6px}
+.dt .rev{margin-top:12px;background:var(--violet);color:#fff;border:0;border-radius:22px;padding:10px 22px;font-family:'Lilita One',sans-serif;font-size:22px;box-shadow:0 5px 0 rgba(0,0,0,.3)}
+.nm{font-family:'Lilita One',sans-serif;font-size:30px}
+</style>
+<p class="lead">Andalusi society was <b>urban</b>: cities were centres of economic, religious and cultural life. Tap a number on the map to explore the city.<span class="es">La sociedad andalusí era urbana: las ciudades eran centros de vida económica, religiosa y cultural. Pulsa un número del mapa para explorar la ciudad.</span></p>
+<div class="facts">
+ <div><b>500,000+</b>people in Córdoba, capital of the Caliphate<span class="es">habitantes en Córdoba, capital del califato</span></div>
+ <div><b>The biggest</b>city in the world in its time<span class="es">probablemente la mayor del mundo en su época</span></div>
+ <div><b>Other cities</b>Zaragoza · Toledo · Sevilla · Granada</div>
+</div>
+<div class="mp">
+ <div>
+  <div class="mapw" id="mapw"></div>
+  <div class="ctl" id="ctl"></div>
+ </div>
+ <div class="card dt" id="dt"><div class="hint">Tap a number on the map.<span class="es">Pulsa un número del mapa.</span></div></div>
+</div>
+</section>
+
+<section class="panel" id="p2">
+<style>
+.so{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:24px;align-items:start}
+@media(max-width:900px){.so{grid-template-columns:1fr}}
+.pool{display:flex;flex-wrap:wrap;gap:12px;min-height:120px}
+.cl{background:#fff;color:var(--ink);border:4px solid transparent;border-radius:20px;padding:12px 16px;font-size:20px;font-family:'Lilita One',sans-serif;box-shadow:0 6px 0 rgba(0,0,0,.28)}
+.cl small{display:block;font-family:'Nunito Sans',sans-serif;font-size:14px;font-weight:700}
+.cl.pick{border-color:var(--gold);background:#FFF6CC;transform:scale(1.04)}
+.zone{display:block;width:100%;border:0;border-radius:26px;text-align:left;padding:16px 20px;color:var(--ink);box-shadow:0 9px 0 rgba(0,0,0,.28);margin-bottom:18px;min-height:150px}
+.zone h3{font-size:30px}
+.zone h3 small{font-family:'Nunito Sans',sans-serif;font-size:15px;font-weight:700;display:block}
+.zone .got{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.zone .got span{background:#fff;border-radius:16px;padding:5px 12px;font-weight:800;font-size:15px}
+.tip{font-weight:800;font-size:18px;min-height:30px;margin-top:6px}
+</style>
+<p class="lead">Is it <b>inside</b> the walls (the medina) or <b>outside</b>? Tap a building, then tap the zone.<span class="es">¿Está dentro de las murallas (la medina) o fuera? Pulsa un edificio y luego la zona.</span></p>
+<div class="so">
+ <div><h2 style="font-size:28px;margin-bottom:12px">Places <span id="left" style="color:var(--gold)"></span></h2><div class="pool" id="pool"></div><div class="tip" id="stip"></div></div>
+ <div><button class="zone" id="zin" style="background:#FFD23F"><h3>MEDINA · inside the walls<small>dentro de las murallas: parte central de la ciudad</small></h3><div class="got" id="gin"></div></button>
+ <button class="zone" id="zout" style="background:#19D69A"><h3>OUTSIDE THE WALLS<small>fuera de las murallas</small></h3><div class="got" id="gout"></div></button></div>
+</div>
+</section>
+
+<section class="panel" id="p3">
+<style>
+.hz{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:22px;align-items:start}
+@media(max-width:940px){.hz{grid-template-columns:1fr}}
+.hz .mapw svg{background:#EAD9AA}
+.hz .dt{min-height:300px}
+</style>
+<p class="lead">Andalusi houses were built around a <b>patio</b>. Tap the numbers on the plan of a house.<span class="es">Las casas andalusíes se organizaban alrededor de un patio. Pulsa los números del plano de la casa.</span></p>
+<div class="hz"><div class="mapw" id="house"></div><div class="card dt" id="hdt"><div class="hint">Tap a number on the plan.<span class="es">Pulsa un número del plano.</span></div></div></div>
+</section>
+
+<section class="panel" id="p4">
+<style>
+.qz .q{font-family:'Lilita One',sans-serif;font-size:30px;line-height:1.15;margin:8px 0 6px}
+.qo{display:grid;gap:12px;margin:16px 0}
+.qo button{background:#F3F0FF;color:var(--ink);border:4px solid transparent;border-radius:20px;padding:14px 18px;font-size:20px;font-weight:700;text-align:left;box-shadow:0 5px 0 rgba(0,0,0,.2)}
+.qo button.ok{background:#C8FBE8;border-color:var(--mint)}
+.qo button.no{background:#FFD9DE;border-color:var(--coral)}
+.ex2{font-size:19px;font-weight:700;min-height:56px}
+.prog{height:14px;background:#E4DEFF;border-radius:10px;overflow:hidden;margin-bottom:16px}
+.prog i{display:block;height:100%;background:var(--violet);width:0;transition:width .4s}
+.res{text-align:center;padding:20px 0}.res h2{font-size:54px;color:var(--violet)}
+.res .big{font-family:'Lilita One',sans-serif;font-size:90px;color:var(--ink);line-height:1}
+</style>
+<div class="card qz" id="qzc"></div>
+</section>
+<section class="panel" id="pgame">
+
+<p class="lp-lead">Unscramble the <b>city word</b>! Read the clue, then tap the letters in the right order.<span class="es">Ordena la palabra de la ciudad. Lee la pista y pulsa las letras en el orden correcto.</span></p>
+<div class="lp-card"><div class="lp-bar"><span>Word <b id="lp-w">1</b>/6</span><button class="lp-btn" id="lp-clr">Clear</button></div>
+<div class="hint" id="lp-h"></div><div class="wd" id="lp-sl"></div><div class="wd" id="lp-tl"></div><div class="lp-msg" id="lp-m" style="text-align:center"></div></div>
+
+</section>
+</main>
+
+<script>
+const t=(a,b)=>`${a}<span class="es">${b}</span>`;
+/* ---------- places ---------- */
+const P=[
+ {k:'wall',n:1,x:128,y:300,c:'#FF8A3D',name:'Muralla',en:'City wall',tg:'DEFENCE',s:'in',
+  fn:'The city was surrounded by walls to protect it from attacks.',es:'La ciudad estaba amurallada para protegerla de los ataques.'},
+ {k:'gate',n:2,x:752,y:268,c:'#FF8A3D',name:'Puerta',en:'City gate',tg:'DEFENCE',s:'in',
+  fn:'The way in and out of the walled city. Streets inside were narrow and not easy to enter.',es:'La entrada y salida de la ciudad amurallada. Las calles eran estrechas y de difícil acceso.'},
+ {k:'alcazaba',n:3,x:222,y:176,c:'#FF4D5E',name:'Alcazaba',en:'Alcazaba',tg:'POWER',s:'in',
+  fn:'A walled area that protected the alcázar. It was built in a high place.',es:'Espacio amurallado que protegía el alcázar. Se construía en lugar elevado.'},
+ {k:'alcazar',n:4,x:290,y:206,c:'#FF4D5E',name:'Alcázar',en:'Alcázar',tg:'POWER',s:'in',
+  fn:'The palace-fortress where the authorities lived.',es:'El palacio-fortaleza donde residían las autoridades.'},
+ {k:'aljama',n:5,x:498,y:262,c:'#FFD23F',name:'Aljama',en:'Great mosque (aljama)',tg:'RELIGION',s:'in',
+  fn:'The main mosque of the city, at the centre of the medina.',es:'La mezquita principal, en el centro de la medina.'},
+ {k:'madrasa',n:6,x:598,y:304,c:'#FFD23F',name:'Madrasa',en:'Madrasa',tg:'STUDY',s:'in',
+  fn:'A centre of studies, a kind of school.',es:'Centro de estudios.'},
+ {k:'zoco',n:7,x:470,y:378,c:'#3DD6FF',name:'Zoco',en:'Souk (zoco)',tg:'TRADE',s:'in',
+  fn:'The market, where people bought and sold goods.',es:'El mercado, donde se compraban y vendían mercancías.'},
+ {k:'alhondiga',n:8,x:352,y:372,c:'#3DD6FF',name:'Alhóndiga',en:'Alhóndiga',tg:'TRADE',s:'in',
+  fn:'A building where goods (merchandise) were stored.',es:'Zona de almacenaje de mercancías.'},
+ {k:'hammam',n:9,x:588,y:408,c:'#19D69A',name:'Hamman',en:'Hammam',tg:'DAILY LIFE',s:'in',
+  fn:'The public baths.',es:'Los baños públicos.'},
+ {k:'tenerias',n:10,x:288,y:446,c:'#FF4D9A',name:'Tenerías',en:'Tanneries (tenerías)',tg:'CRAFTS',s:'in',
+  fn:'Workshops where animal skins were prepared and dyed. They needed water, so they were near the river.',es:'Talleres donde se preparaban y teñían las pieles. Necesitaban agua, por eso estaban cerca del río.'},
+ {k:'juderia',n:11,x:656,y:196,c:'#C8A6FF',name:'Judería',en:'Jewish quarter (judería)',tg:'NEIGHBOURHOOD',s:'in',
+  fn:'The quarter where the Jewish community lived, with its synagogues.',es:'El barrio donde vivía la comunidad judía, con sus sinagogas.'},
+ {k:'arrabal',n:12,x:78,y:176,c:'#8DE36B',name:'Arrabales',en:'Suburbs (arrabales)',tg:'OUTSIDE',s:'out',
+  fn:'The popular neighbourhoods outside the walls, with homes and shops.',es:'Barrios más populares, con viviendas y comercios, fuera de las murallas.'},
+ {k:'cem',n:13,x:812,y:420,c:'#8DE36B',name:'Cementerios',en:'Cemeteries',tg:'OUTSIDE',s:'out',
+  fn:'Cemeteries were also outside the walls.',es:'Los cementerios también estaban fuera de las murallas.'}
+];
+const BY={};P.forEach(p=>BY[p.k]=p);
+
+/* ---------- map ---------- */
+function mapSVG(){
+ const homes=(x,y,w,h,n)=>{let s='';for(let i=0;i<n;i++){const a=(i*37)%w,b=(i*53)%h;s+=`<rect x="${x+a}" y="${y+b}" width="22" height="16" rx="3" fill="#E9C7A0" stroke="#A8794B" stroke-width="2"/>`}return s};
+ let s=`<svg viewBox="0 0 900 560" role="group" aria-label="Map of an Andalusi city">
+ <rect width="900" height="560" fill="#EAD9AA"/>
+ <path id="river" d="M-10 505 Q150 470 300 505 T620 500 T920 480 V570 H-10Z" fill="#4DB6E6" stroke="#2C8EC4" stroke-width="5"/>
+ <g class="gw"><path d="M20 470 Q40 450 70 470" stroke="#fff" stroke-width="3" fill="none" opacity=".7"/><path d="M500 530 Q530 515 560 530" stroke="#fff" stroke-width="3" fill="none" opacity=".7"/></g>
+ <g opacity=".8">${homes(40,215,80,110,6)}${homes(780,330,60,60,0)}</g>
+ <g id="outs"><rect x="14" y="196" width="90" height="120" rx="14" fill="#D9F2B0" opacity=".7"/>${homes(22,206,66,92,6)}
+ <rect x="768" y="396" width="110" height="64" rx="12" fill="#D9F2B0" opacity=".7"/>
+ <g fill="#fff" stroke="#8A8A8A" stroke-width="2"><rect x="782" y="408" width="14" height="22" rx="7"/><rect x="806" y="412" width="14" height="22" rx="7"/><rect x="830" y="406" width="14" height="22" rx="7"/><rect x="854" y="412" width="14" height="22" rx="7"/></g></g>
+ <path id="wallp" class="wallp" d="M150 160 L330 98 L560 104 L730 168 L760 330 L690 466 L450 490 L250 470 L146 330Z" fill="#F7EBCB" stroke="#9C6B38" stroke-width="16" stroke-linejoin="round"/>
+ <g id="hill"><path d="M160 168 L330 108 L350 240 L190 262Z" fill="#E3C98F" stroke="#B58A4B" stroke-width="3"/><path d="M180 190 L330 140 M190 224 L340 190" stroke="#CDAA6B" stroke-width="3" opacity=".7"/></g>
+ <g id="roads" class="roads" stroke="#C7AE74" stroke-width="7" fill="none" stroke-linecap="round" stroke-linejoin="round">
+  <path d="M752 268 L690 270 L640 250 L580 300 L500 330 L470 378"/><path d="M500 330 L420 300 L360 260"/><path d="M470 378 L400 360 L352 372 L300 420 L288 446"/>
+  <path d="M580 300 L620 360 L588 408"/><path d="M640 250 L650 200"/><path d="M500 262 L540 230 L600 210"/><path d="M470 378 L520 430 L560 440"/><path d="M360 260 L290 206"/></g>
+ <g id="blds">
+  <g><rect x="450" y="232" width="100" height="62" rx="6" fill="#F5C93A" stroke="#17124A" stroke-width="3"/><rect x="464" y="244" width="40" height="38" fill="#FFF3C4" stroke="#17124A" stroke-width="2"/><rect x="520" y="226" width="14" height="22" fill="#F5C93A" stroke="#17124A" stroke-width="3"/></g>
+  <rect x="572" y="284" width="56" height="42" rx="5" fill="#FFE27A" stroke="#17124A" stroke-width="3"/>
+  <g><rect x="262" y="190" width="56" height="40" rx="5" fill="#FF8D96" stroke="#17124A" stroke-width="3"/><rect x="268" y="180" width="10" height="14" fill="#FF8D96" stroke="#17124A" stroke-width="2"/><rect x="302" y="180" width="10" height="14" fill="#FF8D96" stroke="#17124A" stroke-width="2"/></g>
+  <g><rect x="436" y="352" width="70" height="52" rx="26" fill="#9FE6FF" stroke="#17124A" stroke-width="3"/><path d="M436 378 H506 M471 352 V404" stroke="#17124A" stroke-width="2"/></g>
+  <rect x="326" y="352" width="54" height="40" rx="4" fill="#9FE6FF" stroke="#17124A" stroke-width="3"/>
+  <g><rect x="556" y="388" width="62" height="40" rx="5" fill="#B8F5DC" stroke="#17124A" stroke-width="3"/><circle cx="574" cy="408" r="9" fill="#B8F5DC" stroke="#17124A" stroke-width="2"/><circle cx="600" cy="408" r="9" fill="#B8F5DC" stroke="#17124A" stroke-width="2"/></g>
+  <rect x="262" y="428" width="56" height="38" rx="4" fill="#FFA6CF" stroke="#17124A" stroke-width="3"/>
+  <g>${homes(630,206,70,56,5).replace(/#E9C7A0/g,'#D9C2FF').replace(/#A8794B/g,'#7C5BC2')}</g>
+ </g>
+ <g id="towers" fill="#9C6B38">${[[150,160],[330,98],[560,104],[730,168],[760,330],[690,466],[450,490],[250,470],[146,330]].map(a=>`<rect x="${a[0]-11}" y="${a[1]-11}" width="22" height="22" rx="3"/>`).join('')}</g>
+ </svg>`;
+ return s;
+}
+document.getElementById('mapw').innerHTML=mapSVG();
+const svg=document.querySelector('#mapw svg');
+P.forEach(p=>{
+ const g=document.createElementNS('http://www.w3.org/2000/svg','g');
+ g.setAttribute('class','hs');g.setAttribute('tabindex','0');g.setAttribute('data-k',p.k);g.setAttribute('role','button');g.setAttribute('aria-label',p.name);
+ g.innerHTML=`<circle cx="${p.x}" cy="${p.y}" r="22" fill="${p.c}"/><text x="${p.x}" y="${p.y+8}" font-size="24">${p.n}</text><text class="lb" x="${p.x}" y="${p.y-30}">${p.name}</text>`;
+ svg.appendChild(g);
+});
+let mystery=false,curK=null;
+function showP(k){
+ curK=k;const p=BY[k];
+ document.querySelectorAll('.hs').forEach(e=>e.classList.toggle('sel',e.dataset.k===k));
+ const hidden=mystery&&!revealed[k];
+ document.getElementById('dt').innerHTML=`<div class="nm" style="color:#17124A">${p.n}${hidden?'':' · '+p.name}</div>
+ ${hidden?'':`<h2 style="font-size:34px">${p.en}</h2>`}<span class="tg" style="background:${p.c}">${p.tg}</span>
+ <p>${t(p.fn,p.es)}</p>${hidden?`<button class="rev" id="rv">What is it? Reveal the name</button>`:`<p style="font-weight:800">${p.s==='in'?'Inside the medina':'Outside the walls'}</p>`}`;
+ const rv=document.getElementById('rv');if(rv)rv.onclick=()=>{revealed[k]=true;showP(k)};
+}
+const revealed={};
+document.querySelectorAll('.hs').forEach(e=>{
+ e.addEventListener('click',()=>showP(e.dataset.k));
+ e.addEventListener('keydown',ev=>{if(ev.key==='Enter'||ev.key===' '){ev.preventDefault();showP(e.dataset.k)}});
+});
+/* controls */
+const ctl=document.getElementById('ctl');
+const ctrls=[['Mystery mode','Modo misterio','mys'],['Walls','Murallas','#wallp'],['Water','Agua','#river'],['High place','Lugar elevado','#hill'],['Narrow streets','Calles estrechas','#roads'],['Outside the walls','Fuera de las murallas','#outs']];
+ctl.innerHTML=ctrls.map((c,i)=>`<button data-i="${i}" aria-pressed="false">${t(c[0],c[1])}</button>`).join('');
+ctl.querySelectorAll('button').forEach(b=>b.addEventListener('click',()=>{
+ const c=ctrls[+b.dataset.i];
+ if(c[2]==='mys'){mystery=!mystery;b.setAttribute('aria-pressed',mystery);document.getElementById('mapw').classList.toggle('mys',mystery);for(const k in revealed)delete revealed[k];if(curK)showP(curK)}
+ else{const el=document.querySelector('#mapw '+c[2]);el.classList.remove('pls');void el.getBoundingClientRect();el.classList.add('pls');
+  const m={'#wallp':['Walled city','The city was surrounded by walls.','La ciudad estaba amurallada.'],'#river':['Near water','Cities were built where there was a good water supply.','Se localizaban en espacios con buen abastecimiento de agua.'],'#hill':['High place','The city was built in a high place that was hard to reach.','Se situaba en lugar elevado y de difícil acceso.'],'#roads':['Narrow, irregular streets','The streets were narrow and irregular.','Las calles eran estrechas e irregulares.'],'#outs':['Outside the walls','Suburbs (arrabales) and cemeteries were outside.','Los arrabales y los cementerios estaban fuera.']}[c[2]];
+  document.getElementById('dt').innerHTML=`<h2>${m[0]}</h2><p>${t(m[1],m[2])}</p>`;
+  document.querySelectorAll('.hs').forEach(e=>e.classList.remove('sel'));curK=null}
+}));
+document.querySelector('#mapw').addEventListener('animationend',e=>e.target.classList&&e.target.classList.remove('pls'));
+
+/* ---------- panel 2: inside / outside ---------- */
+const SO=['aljama','madrasa','alcazar','alcazaba','zoco','alhondiga','hammam','tenerias','arrabal','cem'];
+let sel=null;const placed={};const tr={};
+function soRender(){
+ const pool=document.getElementById('pool');
+ const ord=SO.filter(k=>!(k in placed)).sort((a,b)=>((a.length*7)%5)-((b.length*7)%5));
+ pool.innerHTML=ord.map(k=>`<button class="cl${sel===k?' pick':''}" data-k="${k}">${BY[k].name}<small>${BY[k].en}</small></button>`).join('');
+ document.getElementById('left').textContent='('+(SO.length-Object.keys(placed).length)+' left)';
+ ['in','out'].forEach(z=>document.getElementById('g'+z).innerHTML=SO.filter(k=>placed[k]&&BY[k].s===z).map(k=>`<span>${BY[k].name}</span>`).join(''));
+ pool.querySelectorAll('.cl').forEach(b=>b.onclick=()=>{sel=sel===b.dataset.k?null:b.dataset.k;soRender()});
+ if(Object.keys(placed).length===SO.length)document.getElementById('stip').innerHTML=`<span style="color:var(--gold)">Done! Inside the walls: the main buildings. Outside: suburbs and cemeteries.</span>${t('','Dentro: los edificios principales. Fuera: arrabales y cementerios.')}`;
+}
+function drop(z){
+ const tip=document.getElementById('stip');
+ if(!sel){tip.innerHTML=t('First tap a place.','Primero pulsa un lugar.');return}
+ const p=BY[sel];
+ if(p.s===z){placed[sel]=1;tip.innerHTML=`<span style="color:var(--mint)">Correct! </span>${p.name}: ${p.fn}`;sel=null;soRender()}
+ else{const el=document.querySelector(`.cl[data-k="${sel}"]`);if(el){el.classList.add('shake');setTimeout(()=>el.classList.remove('shake'),400)}
+  tip.innerHTML=`<span style="color:var(--coral)">Not there. </span>${t('Think: was it a main building or a popular neighbourhood?','Piensa: ¿era un edificio principal o un barrio popular?')}`}
+}
+document.getElementById('zin').onclick=()=>drop('in');document.getElementById('zout').onclick=()=>drop('out');
+soRender();
+
+/* ---------- panel 3: house ---------- */
+const H=[
+ {n:1,x:205,y:200,c:'#FFD23F',name:'Patio',tg:'CENTRE',en:'The rooms were organised around a central patio.',es:'Las estancias estaban organizadas alrededor de un patio central.'},
+ {n:2,x:300,y:262,c:'#3DD6FF',name:'Well or fountain',tg:'WATER',en:'The patio had a well or a fountain.',es:'El patio tenía un pozo o una fuente.'},
+ {n:3,x:130,y:150,c:'#FF8A3D',name:'Rooms (estancias)',tg:'ROOMS',en:'Rooms opened onto the patio. They had very little furniture.',es:'Las estancias se abrían al patio. Tenían poco mobiliario.'},
+ {n:4,x:480,y:150,c:'#FF4D9A',name:'Few windows',tg:'PRIVACY',en:'The outer walls had few windows, so the house was private.',es:'Las casas no tenían muchas ventanas.'},
+ {n:5,x:300,y:96,c:'#19D69A',name:'Brick walls',tg:'MATERIALS',en:'Muslim houses were built of brick.',es:'Las casas musulmanas estaban construidas en ladrillo.'},
+ {n:6,x:300,y:500,c:'#C8A6FF',name:'Entrance',tg:'ENTRY',en:'Small houses of one or two floors. The entrance did not open straight onto the patio.',es:'Casas pequeñas de uno o dos pisos. La entrada no daba directamente al patio.'}
+];
+(function(){
+ let s=`<svg viewBox="0 0 600 560" role="group" aria-label="Plan of an Andalusi house"><rect width="600" height="560" fill="#EAD9AA"/>
+ <rect x="60" y="60" width="480" height="440" fill="#D2905A" stroke="#7B4A22" stroke-width="12"/>
+ <rect x="86" y="86" width="428" height="388" fill="#F7EBCB" stroke="#7B4A22" stroke-width="4"/>
+ <g fill="#C6A474" stroke="#7B4A22" stroke-width="3"><rect x="86" y="86" width="140" height="110"/><rect x="226" y="86" width="148" height="50"/><rect x="374" y="86" width="140" height="110"/><rect x="86" y="196" width="60" height="150"/><rect x="454" y="196" width="60" height="150"/><rect x="86" y="346" width="140" height="128"/><rect x="374" y="346" width="140" height="128"/></g>
+ <rect x="146" y="136" width="308" height="254" fill="#BFE3C0" stroke="#7B4A22" stroke-width="3"/>
+ <circle cx="300" cy="262" r="46" fill="#9FE6FF" stroke="#17124A" stroke-width="4"/><circle cx="300" cy="262" r="18" fill="#4DB6E6" stroke="#17124A" stroke-width="3"/>
+ <g fill="#6B4A2A"><rect x="104" y="106" width="30" height="12"/><rect x="252" y="96" width="18" height="10"/><rect x="104" y="360" width="30" height="12"/><rect x="480" y="106" width="22" height="12"/></g>
+ <path d="M226 474 V420 H300 V390" fill="none" stroke="#F7EBCB" stroke-width="2"/><rect x="262" y="470" width="44" height="30" fill="#8B5A2B" stroke="#4A2D12" stroke-width="4"/>
+ <g fill="#8EC9F0" stroke="#17124A" stroke-width="2"><rect x="524" y="150" width="14" height="22"/><rect x="62" y="230" width="14" height="22"/></g>
+ `;
+ H.forEach(h=>s+=`<g class="hs" tabindex="0" role="button" data-h="${h.n}" aria-label="${h.name}"><circle cx="${h.x}" cy="${h.y}" r="22" fill="${h.c}"/><text x="${h.x}" y="${h.y+8}" font-size="24">${h.n}</text></g>`);
+ document.getElementById('house').innerHTML=s+'</svg>';
+ const show=n=>{const h=H[n-1];document.querySelectorAll('#house .hs').forEach(e=>e.classList.toggle('sel',+e.dataset.h===n));
+  document.getElementById('hdt').innerHTML=`<h2>${h.n} · ${h.name}</h2><span class="tg" style="background:${h.c}">${h.tg}</span><p>${t(h.en,h.es)}</p>`};
+ document.querySelectorAll('#house .hs').forEach(e=>{e.addEventListener('click',()=>show(+e.dataset.h));e.addEventListener('keydown',ev=>{if(ev.key==='Enter'||ev.key===' '){ev.preventDefault();show(+e.dataset.h)}})});
+})();
+
+/* ---------- quiz ---------- */
+const Q=[
+ ['Which city was the capital of the Caliphate?',['Córdoba','Madrid','Barcelona'],0,'Córdoba had more than half a million people.','Córdoba superó el medio millón de habitantes.'],
+ ['What was the aljama?',['The market','The main mosque','The public baths'],1,'The aljama was the main mosque, in the centre of the medina.','La aljama era la mezquita principal, en el centro de la medina.'],
+ ['Where did the authorities live?',['In the alcázar','In the alhóndiga','In the tanneries'],0,'The alcázar was the palace-fortress of the authorities.','El alcázar era donde residían las autoridades.'],
+ ['What was the zoco?',['A school','A cemetery','A market'],2,'The zoco was the market.','El zoco era el mercado.'],
+ ['Why were the cities built near water?',['For a good water supply','To be far from people','To grow olives'],0,'Cities were located where there was a good water supply.','Se localizaban donde había buen abastecimiento de agua.'],
+ ['Which of these was OUTSIDE the walls?',['The madrasa','The hammam','The arrabales (suburbs)'],2,'Suburbs and cemeteries were outside the walls.','Los arrabales y cementerios estaban fuera de las murallas.'],
+ ['What was in the middle of an Andalusi house?',['A garage','A patio with a well or fountain','A big shop'],1,'Rooms were organised around a central patio.','Las estancias se organizaban alrededor de un patio central.']
+];
+const qzc=document.getElementById('qzc');let qi=0,qs=0,qt=0;
+function qzRender(){
+ if(qi>=Q.length){qzc.innerHTML=`<div class="res"><h2>Quiz finished!</h2><div class="big">${qs}/${Q.length}</div><p style="font-size:20px;font-weight:800">${qs>=6?'Master of the medina!':qs>=4?'Good explorer!':'Keep exploring the map!'}</p><button class="nx" id="rs">Play again</button></div>`;
+  document.getElementById('rs').onclick=()=>{qi=0;qs=0;qzRender()};return}
+ const q=Q[qi];qt=0;
+ qzc.innerHTML=`<div class="prog"><i style="width:${qi/Q.length*100}%"></i></div><h2 style="font-size:24px;color:var(--violet)">Question ${qi+1}/${Q.length}</h2><div class="q">${q[0]}</div><div class="qo">${q[1].map((o,k)=>`<button data-k="${k}">${o}</button>`).join('')}</div><div class="ex2" id="qex"></div><div id="qnx"></div>`;
+ qzc.querySelectorAll('.qo button').forEach(b=>b.addEventListener('click',()=>{
+  const k=+b.dataset.k;qt++;
+  if(k===q[2]){b.classList.add('ok');if(qt===1)qs++;qzc.querySelectorAll('.qo button').forEach(x=>x.disabled=true);
+   document.getElementById('qex').innerHTML=`<span style="color:#0E8F63">Correct!</span> ${t(q[3],q[4])}`;
+   document.getElementById('qnx').innerHTML=`<button class="nx" id="qn">${qi<Q.length-1?'Next question':'See my result'}</button>`;
+   document.getElementById('qn').onclick=()=>{qi++;qzRender()};
+  }else{b.classList.add('no');b.disabled=true;document.getElementById('qex').innerHTML='<span style="color:#C62F3F">Try again!</span>'}
+ }));
+}
+qzRender();
+
+/* ---------- tabs and ES switch ---------- */
+function show(p){document.querySelectorAll('.panel').forEach(e=>e.classList.toggle('on',e.id===p));document.querySelectorAll('.tab').forEach(e=>e.setAttribute('aria-selected',e.dataset.p===p))}
+document.querySelectorAll('.tab').forEach(b=>b.addEventListener('click',()=>show(b.dataset.p)));
+const esb=document.getElementById('esb');
+esb.addEventListener('click',()=>{const on=!document.body.classList.contains('on-es');document.body.classList.toggle('on-es',on);esb.setAttribute('aria-pressed',on);esb.textContent='Ayuda en español: '+(on?'ON':'OFF')});
+</script>
+<script>
+(function(){
+const W=[['MEDINA','The walled old city','La ciudad antigua amurallada','Medina'],['ALJAMA','The main mosque','La mezquita principal','Aljama'],['MADRASA','A place of study, like a school','Un centro de estudios','Madrasa'],['ALCAZABA','The fortress that protected the palace','La fortaleza que protegía el palacio','Alcazaba'],['HAMMAM','Public baths','Baños públicos','Hammam'],['ALHONDIGA','Building where goods were stored','Edificio donde se almacenaban mercancías','Alhóndiga']];
+const $=id=>document.getElementById(id);let n=0,tiles,ans;
+function sh(s){let a;do{a=s.split('');for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}}while(a.join('')===s);return a}
+function draw(){const w=W[n][0];
+ $('lp-sl').innerHTML=w.split('').map((_,i)=>`<div class="sl ${ans[i]?'f':''}">${ans[i]?ans[i].c:''}</div>`).join('');
+ $('lp-tl').innerHTML=tiles.map((c,i)=>`<button class="tl" data-i="${i}" ${c.u?'disabled':''}>${c.c}</button>`).join('');
+ document.querySelectorAll('#lp-tl .tl').forEach(b=>b.onclick=()=>{const i=+b.dataset.i;tiles[i].u=true;ans.push(tiles[i]);ans[ans.length-1].i=i;draw();if(ans.length===w.length)check()})}
+function check(){const w=W[n][0];const s=ans.map(a=>a.c).join('');
+ if(s===w){$('lp-m').innerHTML=`<span style="color:#19D69A">Correct! ${W[n][3]}</span>`;setTimeout(()=>{n++;if(n>=W.length){$('lp-h').textContent='';$('lp-sl').innerHTML='';$('lp-tl').innerHTML=`<button class="lp-btn v" id="lp-ag">Play again</button>`;$('lp-m').innerHTML='<span style="color:#19D69A">You know the Andalusi city!</span>';$('lp-ag').onclick=()=>{n=0;start()}}else start()},1100)}
+ else{$('lp-m').innerHTML='<span style="color:#FF4D5E">Not quite. Try again!</span>';$('lp-sl').classList.add('lp-shake');setTimeout(()=>{$('lp-sl').classList.remove('lp-shake');reset()},600)}}
+function reset(){tiles.forEach(t=>t.u=false);ans=[];$('lp-m').textContent='';draw()}
+function start(){const w=W[n][0];$('lp-w').textContent=n+1;tiles=sh(w).map(c=>({c,u:false}));ans=[];$('lp-m').textContent='';$('lp-h').innerHTML=t(W[n][1],W[n][2]);draw()}
+$('lp-clr').onclick=reset;start();
+})();
+</script>
+</body>
+</html>

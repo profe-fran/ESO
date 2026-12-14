@@ -1,0 +1,365 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Caliphal art in Al-Andalus (interactive)</title>
+<meta name="claude:search" content="Interactive classroom page about Andalusi caliphal art for 12 to 13 year olds: five keys of Islamic art, a clickable mosque plan with seven parts, horseshoe and polylobed arches, decoration patterns, and a quiz. Colourful game look in English with a Spanish support switch.">
+<link href="https://fonts.googleapis.com/css2?family=Lilita+One&family=Amiri:wght@700&family=Nunito+Sans:wght@400;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#17124A;--gold:#FFD23F;--cyan:#3DD6FF;--orange:#FF8A3D;--pink:#FF4D9A;--mint:#19D69A;--coral:#FF4D5E;--violet:#6A2FE0}
+*{box-sizing:border-box}
+html,body{margin:0}
+body{font-family:'Nunito Sans',Arial,sans-serif;color:#fff;min-height:100vh;background:
+ radial-gradient(rgba(255,255,255,.07) 2px,transparent 2.5px) 0 0/40px 40px,
+ radial-gradient(circle at 6% 4%,#6A2FE0 0,transparent 34%),
+ radial-gradient(circle at 98% 96%,#0AB4D6 0,transparent 36%),#17124A;background-attachment:fixed}
+h1,h2,h3{font-family:'Lilita One','Nunito Sans',Arial,sans-serif;font-weight:400;letter-spacing:.5px;margin:0}
+button{font-family:inherit;cursor:pointer}
+.es{display:none;font-style:italic;font-weight:400;opacity:.9}
+body.on-es .es{display:block}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+<style>
+.lp-card{background:#fff;color:#17124A;border-radius:30px;box-shadow:0 12px 0 rgba(0,0,0,.3);padding:24px;max-width:1100px}
+.lp-lead{font-size:20px;margin:0 0 16px;max-width:980px;color:#fff}
+.lp-lead b{color:#FFD23F}
+.lp-lead .es{color:#fff}
+.lp-btn{background:#3DD6FF;color:#17124A;border:0;border-radius:24px;padding:12px 24px;font-family:'Lilita One',sans-serif;font-size:22px;box-shadow:0 6px 0 rgba(0,0,0,.3);cursor:pointer}
+.lp-btn.v{background:#6A2FE0;color:#fff}
+.lp-msg{font-weight:800;font-size:20px;min-height:30px;margin:10px 0}
+.lp-bar{display:flex;gap:14px;align-items:center;flex-wrap:wrap;margin-bottom:12px;font-family:'Lilita One',sans-serif;font-size:24px}
+.lp-bar{color:#fff}.lp-bar b{color:#FFD23F}.lp-card .lp-bar{color:#17124A}.lp-card .lp-bar b{color:#6A2FE0}
+.lp-es{display:none;font-style:italic;font-weight:400;opacity:.9}
+body.on-es .lp-es{display:block}
+@keyframes lpshake{25%{transform:translateX(-8px)}75%{transform:translateX(8px)}}
+.lp-shake{animation:lpshake .4s}
+
+.td{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:22px;align-items:start}
+@media(max-width:900px){.td{grid-template-columns:1fr}}
+.td svg{width:100%;height:auto;display:block;border-radius:18px;border:5px solid #8A5A2B;background:#F2DDB0}
+.sws{display:flex;gap:10px;flex-wrap:wrap;margin:12px 0}
+.sws button{width:48px;height:48px;border-radius:50%;border:4px solid #fff;box-shadow:0 0 0 3px #17124A;cursor:pointer}
+.sws button.sel{transform:scale(1.2);box-shadow:0 0 0 5px #FFD23F}
+.prev{font-family:'Lilita One',sans-serif;font-size:22px;margin-bottom:6px;color:#17124A}
+</style></head>
+<body>
+<style>
+.top{max-width:1240px;margin:0 auto;padding:20px 20px 6px;display:flex;flex-wrap:wrap;gap:14px;align-items:center;justify-content:space-between}
+.top h1{font-size:clamp(30px,5vw,52px);text-shadow:0 5px 0 rgba(0,0,0,.28);line-height:1.05}
+.pill{display:inline-block;background:var(--gold);color:var(--ink);font-family:'Nunito Sans',sans-serif;font-weight:800;letter-spacing:2px;font-size:15px;padding:4px 16px;border-radius:30px;margin-bottom:10px;box-shadow:0 4px 0 rgba(0,0,0,.3)}
+.sw{background:var(--cyan);color:var(--ink);border:0;border-radius:30px;padding:12px 22px;font-weight:800;font-size:17px;box-shadow:0 5px 0 rgba(0,0,0,.3)}
+.sw[aria-pressed=true]{background:var(--gold)}
+.tabs{max-width:1240px;margin:8px auto 0;padding:0 20px;display:flex;gap:10px;flex-wrap:wrap}
+.tab{background:rgba(255,255,255,.12);color:#fff;border:3px solid rgba(255,255,255,.35);border-radius:22px;padding:10px 22px;font-family:'Lilita One',sans-serif;font-size:21px;letter-spacing:.5px}
+.tab[aria-selected=true]{background:var(--gold);color:var(--ink);border-color:#fff;box-shadow:0 6px 0 rgba(0,0,0,.3)}
+.tab i{font-style:normal;font-family:'Nunito Sans',sans-serif;font-weight:800;font-size:15px;margin-right:8px;background:var(--ink);color:var(--gold);border-radius:50%;display:inline-block;width:26px;height:26px;text-align:center;line-height:26px}
+main{max-width:1240px;margin:16px auto 60px;padding:0 20px}
+.panel{display:none}
+.panel.on{display:block;animation:pop .35s}
+@keyframes pop{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+.card{background:#fff;color:var(--ink);border-radius:30px;box-shadow:0 12px 0 rgba(0,0,0,.3);padding:24px}
+.lead{font-size:20px;margin:0 0 16px;max-width:980px}
+.lead b{color:var(--gold)}
+.nx{margin-top:10px;background:var(--violet);color:#fff;border:0;border-radius:26px;padding:12px 28px;font-family:'Lilita One',sans-serif;font-size:22px;box-shadow:0 6px 0 rgba(0,0,0,.3)}
+.shake{animation:shake .4s}
+@keyframes shake{25%{transform:translateX(-8px)}75%{transform:translateX(8px)}}
+</style>
+<header class="top">
+ <h1><span class="pill">CLIL · 2º ESO · GEOGRAPHY AND HISTORY</span><br>Caliphal art in Al-Andalus</h1>
+ <button class="sw" id="esb" aria-pressed="false">Ayuda en español: OFF</button>
+</header>
+<nav class="tabs" role="tablist">
+ <button class="tab" role="tab" aria-selected="true" data-p="p1"><i>1</i>5 keys of the art</button>
+ <button class="tab" role="tab" aria-selected="false" data-p="p2"><i>2</i>The mosque</button>
+ <button class="tab" role="tab" aria-selected="false" data-p="p3"><i>3</i>Arches</button>
+ <button class="tab" role="tab" aria-selected="false" data-p="p4"><i>4</i>Decoration</button>
+ <button class="tab" role="tab" aria-selected="false" data-p="p5"><i>5</i>Quiz</button>
+ <button class="tab" role="tab" aria-selected="false" data-p="pgame"><i>6</i>Let's play!</button>
+</nav>
+<main>
+
+<section class="panel on" id="p1">
+<style>
+.keys{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:16px}
+.key{border:0;border-radius:26px;padding:20px;color:var(--ink);text-align:left;box-shadow:0 9px 0 rgba(0,0,0,.28);min-height:230px;display:flex;flex-direction:column;gap:8px;transition:transform .12s}
+.key:hover{transform:translateY(-4px)}
+.key .n{font-family:'Lilita One',sans-serif;font-size:56px;line-height:1;opacity:.35}
+.key h3{font-size:27px;line-height:1.05}
+.key .d{display:none;font-size:18px;font-weight:700;line-height:1.35}
+.key.open .d{display:block}
+.key .tap{font-weight:800;font-size:14px;letter-spacing:1px;margin-top:auto}
+.key.open .tap{display:none}
+.chipsr{display:flex;gap:8px;flex-wrap:wrap;margin-top:6px}
+.chipsr span{background:rgba(255,255,255,.6);border-radius:16px;padding:4px 12px;font-weight:800;font-size:15px}
+.key .es{color:#3b2d8a}
+</style>
+<p class="lead">Islamic art in Al-Andalus is easy to recognise if you know <b>five keys</b>. Tap each card to open it.<span class="es">El arte islámico de Al-Andalus se reconoce fácil si conoces cinco claves. Pulsa cada tarjeta.</span></p>
+<div class="keys" id="keys"></div>
+<p class="lead" style="margin-top:22px">Caliphal art was the <b>first Muslim style</b> in the Iberian Peninsula. It took elements from the Hispanic tradition, like the <b>horseshoe arch</b>.<span class="es">El arte califal fue el primer estilo musulmán en la Península. Recogió elementos de la tradición hispana, como el arco de herradura.</span></p>
+</section>
+
+<section class="panel" id="p2">
+<style>
+.ms{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:22px;align-items:start}
+@media(max-width:980px){.ms{grid-template-columns:1fr}}
+.mw{background:#fff;border-radius:30px;box-shadow:0 12px 0 rgba(0,0,0,.3);padding:10px}
+.mw svg{width:100%;height:auto;display:block;border-radius:22px}
+.hs{cursor:pointer}
+.hs circle{transition:all .15s}
+.hs:hover circle,.hs.sel circle{fill:#FFD23F;stroke-width:5}
+.info h2{font-size:34px;color:var(--ink);line-height:1.05}
+.info h2 .es{font-size:20px;color:#4A3F9E}
+.info p{font-size:20px;line-height:1.4;margin:10px 0}
+.info .es{color:#4A3F9E}
+.info .num{display:inline-block;background:var(--violet);color:#fff;font-family:'Lilita One',sans-serif;font-size:26px;width:44px;height:44px;line-height:44px;text-align:center;border-radius:50%;margin-bottom:8px}
+.game{margin-top:16px;display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.btn{background:var(--cyan);color:var(--ink);border:0;border-radius:24px;padding:12px 22px;font-family:'Lilita One',sans-serif;font-size:21px;box-shadow:0 6px 0 rgba(0,0,0,.3)}
+.btn.on{background:var(--gold)}
+.msg{font-weight:800;font-size:19px;min-height:28px}
+</style>
+<p class="lead">The typical building of the Muslim world is the <b>mosque</b>. Tap the numbers on the plan to discover its <b>seven parts</b>. Then try the "Find it" game.<span class="es">El edificio típico del mundo musulmán es la mezquita. Pulsa los números del plano para descubrir sus siete partes. Después prueba el juego "Encuéntralo".</span></p>
+<div class="ms">
+ <div>
+  <div class="mw" id="mplan"></div>
+  <div class="game"><button class="btn" id="mg">Play "Find it"</button><span class="msg" id="mmsg"></span></div>
+ </div>
+ <div class="card info" id="minfo"><div style="text-align:center;font-size:22px;padding:30px 0">Tap a number on the plan.<span class="es">Pulsa un número del plano.</span></div></div>
+</div>
+<p class="lead" style="margin-top:22px">The most famous example is the <b>Mosque of Córdoba</b>, built in several phases from the 8th to the 10th century.<span class="es">El ejemplo más famoso es la Mezquita de Córdoba, construida en varias fases entre los siglos VIII y X.</span></p>
+</section>
+
+<section class="panel" id="p3">
+<style>
+.ar3{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:18px}
+.ac{border-radius:28px;padding:18px;box-shadow:0 10px 0 rgba(0,0,0,.28);color:var(--ink);text-align:center}
+.ac svg{width:100%;max-width:200px;height:auto}
+.ac h3{font-size:28px;margin-top:6px}
+.ac p{font-size:17px;font-weight:700;margin:6px 0 0;line-height:1.35}
+.ac .es{color:#3b2d8a}
+.spot{margin-top:26px}
+.spot .card{text-align:center}
+.spot svg{width:180px;height:auto}
+.opts{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin:12px 0}
+.opts button{background:#F3F0FF;color:var(--ink);border:4px solid transparent;border-radius:20px;padding:12px 22px;font-size:20px;font-weight:800;box-shadow:0 5px 0 rgba(0,0,0,.2)}
+.opts button.ok{background:#C8FBE8;border-color:var(--mint)}
+.opts button.no{background:#FFD9DE;border-color:var(--coral)}
+</style>
+<p class="lead">Vaulted architecture uses <b>arches and domes</b>. Meet the two star arches and then spot them!<span class="es">La arquitectura abovedada usa arcos y cúpulas. Conoce los dos arcos estrella y luego identifícalos.</span></p>
+<div class="ar3" id="ar3"></div>
+<div class="spot"><h2 style="font-size:30px;margin-bottom:12px">Spot the arch</h2><div class="card"><div id="spotsvg"></div><div class="opts" id="spopts"></div><div class="msg" id="smsg" style="text-align:center"></div><div style="text-align:center"><button class="nx" id="snx" style="display:none">Next arch</button></div></div></div>
+</section>
+
+<section class="panel" id="p4">
+<style>
+.dc{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:18px;margin-bottom:18px}
+.pat{border:5px solid transparent;border-radius:24px;overflow:hidden;box-shadow:0 8px 0 rgba(0,0,0,.28);background:#fff;padding:0;cursor:pointer;text-align:left}
+.pat svg{display:block;width:100%;height:170px}
+.pat.hit{border-color:var(--mint)}
+.pat.miss{border-color:var(--coral)}
+.pat .cap{padding:10px 14px;font-weight:800;color:var(--ink);font-size:17px;min-height:48px}
+.lb{display:flex;gap:10px;flex-wrap:wrap;margin:14px 0}
+.lb button{background:var(--gold);color:var(--ink);border:4px solid transparent;border-radius:22px;padding:12px 22px;font-family:'Lilita One',sans-serif;font-size:22px;box-shadow:0 6px 0 rgba(0,0,0,.3)}
+.lb button.pick{border-color:#fff;transform:scale(1.06);background:#fff}
+.lb button.done{opacity:.35;pointer-events:none}
+.facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:16px;margin-top:20px}
+.facts .card{font-size:19px;line-height:1.4;font-weight:700}
+.facts h3{font-size:26px;margin-bottom:6px;color:var(--violet)}
+</style>
+<p class="lead">Islamic art has <b>rich decoration</b> of three kinds. Tap a name, then tap the pattern that matches.<span class="es">El arte islámico tiene una rica decoración de tres tipos. Pulsa un nombre y luego el motivo que le corresponde.</span></p>
+<div class="lb" id="lb"></div>
+<div class="dc" id="dc"></div>
+<div class="msg" id="dmsg"></div>
+<div class="facts">
+ <div class="card"><h3>Why no pictures of people?</h3>Muslims could not worship images, so artists filled walls with geometry, plants and writing.<span class="es">Los musulmanes no podían adorar imágenes, así que los artistas llenaron los muros de geometría, plantas y escritura.</span></div>
+ <div class="card"><h3>Poor materials</h3>Brick and plaster were cheap, but the decoration made them look like treasure.<span class="es">El ladrillo y el yeso eran baratos, pero la decoración los hacía parecer un tesoro.</span></div>
+ <div class="card"><h3>The garden</h3>Water and plants were very important: a garden was a little paradise.<span class="es">El agua y la vegetación eran muy importantes: el jardín era un pequeño paraíso.</span></div>
+</div>
+</section>
+
+<section class="panel" id="p5">
+<style>
+.qz .q{font-family:'Lilita One',sans-serif;font-size:30px;line-height:1.15;margin:8px 0 6px}
+.qo{display:grid;gap:12px;margin:16px 0}
+.qo button{background:#F3F0FF;color:var(--ink);border:4px solid transparent;border-radius:20px;padding:14px 18px;font-size:20px;font-weight:700;text-align:left;box-shadow:0 5px 0 rgba(0,0,0,.2)}
+.qo button.ok{background:#C8FBE8;border-color:var(--mint)}
+.qo button.no{background:#FFD9DE;border-color:var(--coral)}
+.ex2{font-size:19px;font-weight:700;min-height:56px}
+.prog{height:14px;background:#E4DEFF;border-radius:10px;overflow:hidden;margin-bottom:16px}
+.prog i{display:block;height:100%;background:var(--violet);width:0;transition:width .4s}
+.res{text-align:center;padding:20px 0}.res h2{font-size:54px;color:var(--violet)}
+.res .big{font-family:'Lilita One',sans-serif;font-size:90px;color:var(--ink);line-height:1}
+</style>
+<div class="card qz" id="qzc"></div>
+</section>
+<section class="panel" id="pgame">
+
+<p class="lp-lead">Design your own <b>Islamic tile</b>! Pick a colour and tap the squares. Every tap is <b>mirrored</b> four times, just like geometric decoration. Watch the pattern repeat on the right.<span class="es">Diseña tu propio azulejo islámico. Elige un color y pulsa los cuadros: cada toque se refleja cuatro veces, como en la decoración geométrica. Mira cómo se repite el motivo a la derecha.</span></p>
+<div class="td"><div><div id="lp-tile"></div><div class="sws" id="lp-sw"></div><button class="lp-btn" id="lp-cl">Clear</button> <button class="lp-btn v" id="lp-rn">Surprise me</button></div>
+<div class="lp-card"><div class="prev">Your wall</div><div id="lp-wall"></div></div></div>
+
+</section>
+</main>
+
+<script>
+const t=(a,b)=>`${a}<span class="es">${b}</span>`;
+/* ---------- tab 1: keys ---------- */
+const KEYS=[
+ ['#FF8A3D','Mixed influences','Influencias mezcladas','It adopted artistic elements from different cultures: Persians, Byzantines and Visigoths.','Adoptó elementos artísticos de culturas diferentes: persas, bizantinos y visigodos.'],
+ ['#FFD23F','Poor materials','Materiales pobres','Builders used cheap materials: brick and plaster.','Se usaban materiales baratos: ladrillo y yeso.'],
+ ['#FF4D9A','Rich decoration','Rica decoración','Geometric, plant and calligraphic decoration. It was forbidden to worship images.','Decoración geométrica, vegetal y caligráfica. Estaba prohibido adorar imágenes.'],
+ ['#3DD6FF','Vaulted architecture','Arquitectura abovedada','Horseshoe arches, polylobed arches and domes.','Arco de herradura, arco polilobulado y cúpulas.'],
+ ['#19D69A','The garden','El jardín','Water and plants were very important.','El agua y la vegetación eran muy importantes.']
+];
+document.getElementById('keys').innerHTML=KEYS.map((k,i)=>`<button class="key" style="background:${k[0]}" data-i="${i}"><span class="n">${i+1}</span><h3>${k[1]}<span class="es">${k[2]}</span></h3><div class="d">${t(k[3],k[4])}</div><span class="tap">TAP TO OPEN</span></button>`).join('');
+document.querySelectorAll('.key').forEach(b=>b.addEventListener('click',()=>b.classList.toggle('open')));
+
+/* ---------- tab 2: mosque plan ---------- */
+const PARTS=[
+ [1,'Prayer hall','Sala de oraciones (haram)','The big covered room full of columns and arches, where people pray.','La gran sala cubierta, llena de columnas y arcos, donde se reza.',380,150],
+ [2,'Courtyard','Patio (sahn)','An open patio with trees. People gather here before praying.','Un patio abierto con árboles. La gente se reúne aquí antes de rezar.',250,370],
+ [3,'Minbar','Minbar: púlpito','The pulpit, a small staircase where the imam speaks on Fridays.','El púlpito: una pequeña escalera desde donde habla el imán.',560,70],
+ [4,'Mihrab','Mihrab: nicho','A niche in the wall that shows the sacred direction of prayer.','Nicho que remarca el carácter sagrado de la quibla.',400,60],
+ [5,'Minaret','Minarete: llamada a la oración','A tall tower. From here the call to prayer is heard across the town.','Torre alta desde la que se hace la llamada a la oración.',70,415],
+ [6,'Qibla wall','Quibla: muro hacia La Meca','The wall that marks the direction of prayer: Mecca.','El muro que marca la dirección del rezo.',250,60],
+ [7,'Ablution fountain','Fuente de las abluciones','A fountain to wash hands, face and feet before praying.','Fuente para lavarse antes de rezar.',480,380]
+];
+(function(){
+ let cols='';for(let r=0;r<7;r++)for(let c=0;c<17;c++)cols+=`<circle cx="${95+c*38}" cy="${100+r*22}" r="5" fill="#B7814B"/>`;
+ const hs=PARTS.map(p=>`<g class="hs" data-n="${p[0]}" tabindex="0" role="button" aria-label="${p[1]}"><circle cx="${p[5]}" cy="${p[6]}" r="19" fill="#fff" stroke="#6A2FE0" stroke-width="3.5"/><text x="${p[5]}" y="${p[6]+8}" text-anchor="middle" font-family="Lilita One" font-size="24" fill="#17124A" pointer-events="none">${p[0]}</text></g>`).join('');
+ document.getElementById('mplan').innerHTML=`<svg viewBox="0 0 800 520" role="img" aria-label="Plan of a mosque">
+ <rect width="800" height="520" fill="#F4E9D2"/>
+ <rect x="60" y="30" width="680" height="215" fill="#EBCB95" stroke="#8A5A2B" stroke-width="5"/>
+ ${cols}
+ <rect x="60" y="22" width="680" height="12" fill="#8A5A2B"/>
+ <path d="M368,34 A32,32 0 0 1 432,34 L432,22 L368,22Z" fill="#FFD23F" stroke="#8A5A2B" stroke-width="4"/>
+ <rect x="530" y="40" width="60" height="38" fill="#C9792B" stroke="#8A5A2B" stroke-width="3"/>
+ <rect x="60" y="245" width="680" height="240" fill="#CDE9B8" stroke="#8A5A2B" stroke-width="5"/>
+ ${[0,1,2,3].map(i=>`<circle cx="${130+i*180}" cy="300" r="22" fill="#4FA05E"/><circle cx="${130+i*180}" cy="440" r="22" fill="#4FA05E"/>`).join('')}
+ <circle cx="480" cy="380" r="34" fill="#9FD8F2" stroke="#3A8FB8" stroke-width="5"/><circle cx="480" cy="380" r="8" fill="#fff"/>
+ <rect x="30" y="395" width="52" height="52" fill="#D9A86A" stroke="#8A5A2B" stroke-width="5"/><rect x="42" y="383" width="28" height="14" fill="#8A5A2B"/>
+ <path d="M650,170 L650,95" stroke="#FF4D5E" stroke-width="7" marker-end="url(#ahq)" stroke-linecap="round"/>
+ <defs><marker id="ahq" viewBox="0 0 10 10" refX="6" refY="5" markerWidth="3.2" markerHeight="3.2" orient="auto"><path d="M0,0 L10,5 L0,10Z" fill="#FF4D5E"/></marker></defs>
+ <text x="660" y="205" font-family="Lilita One" font-size="20" fill="#C62F3F" text-anchor="middle">towards Mecca</text>
+ <text x="120" y="270" font-family="Lilita One" font-size="18" fill="#8A5A2B">Entrance from the street</text>
+ ${hs}</svg>`;
+})();
+let mode=null,mTarget=0,mScore=0;
+const minfo=document.getElementById('minfo'),mmsg=document.getElementById('mmsg');
+function showPart(n){
+ document.querySelectorAll('.hs').forEach(g=>g.classList.toggle('sel',+g.dataset.n===n));
+ const p=PARTS[n-1];minfo.innerHTML=`<span class="num">${p[0]}</span><h2>${p[1]}<span class="es">${p[2]}</span></h2><p>${t(p[3],p[4])}</p>`;
+}
+function nextTarget(){mTarget=1+Math.floor(Math.random()*7);const p=PARTS[mTarget-1];mmsg.innerHTML=`Find the <b>${p[1].toLowerCase()}</b>! (${mScore} points)`;}
+document.querySelectorAll('.hs').forEach(g=>{const f=()=>{const n=+g.dataset.n;
+ if(!mode){showPart(n);return}
+ if(n===mTarget){mScore++;if(mScore>=5){mmsg.innerHTML='<span style="color:var(--mint)">Great! 5 in a row. You know the mosque!</span>';mode=null;document.getElementById('mg').classList.remove('on');document.getElementById('mg').textContent='Play again';showPart(n)}else{showPart(n);setTimeout(nextTarget,900)}}
+ else{mScore=0;mmsg.innerHTML=`<span style="color:var(--coral)">Not that one. Try again!</span>`}};
+ g.addEventListener('click',f);g.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();f()}})});
+document.getElementById('mg').onclick=function(){mode=!mode?1:null;mScore=0;this.classList.toggle('on',!!mode);if(mode){this.textContent='Stop game';nextTarget()}else{this.textContent='Play "Find it"';mmsg.textContent=''}};
+
+/* ---------- tab 3: arches ---------- */
+function archSVG(kind,id){
+ const base='M26,150 L26,98 ';
+ let d,lobes='';
+ if(kind==='round')d='M26,150 L26,70 A34,34 0 0 1 94,70 L94,150';
+ else if(kind==='horse')d='M26,150 L26,98 A44,44 0 1 1 94,98 L94,150';
+ else{ // polylobed: scalloped horseshoe
+  const cx=60,cy=70,r=44,a0=Math.atan2(28,-34),n=9,pts=[];
+  // from left point going clockwise over the top (angles in screen coords)
+  const start=Math.atan2(98-cy,26-cx),end=Math.atan2(98-cy,94-cx)+2*Math.PI; // start≈141°, end≈39°+360
+  let s=start;let e=end;if(e<s)e+=2*Math.PI;
+  for(let i=0;i<=n;i++){const a=s+(e-s)*i/n;pts.push([cx+r*Math.cos(a),cy+r*Math.sin(a)])}
+  d='M26,150 L'+pts[0][0].toFixed(1)+','+pts[0][1].toFixed(1);
+  for(let i=1;i<pts.length;i++)d+=` A11.5,11.5 0 0 1 ${pts[i][0].toFixed(1)},${pts[i][1].toFixed(1)}`;
+  d+=' L94,150';
+ }
+ return `<svg viewBox="0 0 120 165" role="img" aria-label="${kind} arch"><rect width="120" height="165" fill="#FFF6E0" rx="10"/><path d="${d}" fill="#3a2a1a" stroke="#F8EFD8" stroke-width="13" stroke-linejoin="round"/><path d="${d}" fill="none" stroke="#C0392B" stroke-width="13" stroke-dasharray="7 7" stroke-linejoin="round"/><path d="${d}" fill="#2B1B3D" stroke="none"/><rect x="14" y="150" width="92" height="8" fill="#B7814B"/></svg>`;
+}
+document.getElementById('ar3').innerHTML=`
+ <div class="ac" style="background:#FFE3C9">${archSVG('round')}<h3>Round arch</h3><p>${t('A simple half circle. Romans used it everywhere.','Un simple semicírculo. Los romanos lo usaban en todas partes.')}</p></div>
+ <div class="ac" style="background:#C9F1FF">${archSVG('horse')}<h3>Horseshoe arch</h3><p>${t('Closes in at the bottom, like a horseshoe. The Visigoths used it before; Al-Andalus made it a symbol.','Se cierra por abajo, como una herradura. Ya la usaban los visigodos; Al-Andalus la convirtió en símbolo.')}</p></div>
+ <div class="ac" style="background:#FFD9EB">${archSVG('lobed')}<h3>Polylobed arch</h3><p>${t('Its edge has many little curves, like a flower. Very elegant!','Su borde tiene muchas curvitas, como una flor. ¡Muy elegante!')}</p></div>`;
+const AR=['round','horse','lobed'],AN={round:'Round',horse:'Horseshoe',lobed:'Polylobed'};
+let sk='',sdone=false;
+function spot(){sdone=false;sk=AR[Math.floor(Math.random()*3)];
+ document.getElementById('spotsvg').innerHTML=archSVG(sk);document.getElementById('smsg').textContent='';document.getElementById('snx').style.display='none';
+ document.getElementById('spopts').innerHTML=AR.map(k=>`<button data-k="${k}">${AN[k]} arch</button>`).join('');
+ document.querySelectorAll('#spopts button').forEach(b=>b.onclick=()=>{if(sdone)return;if(b.dataset.k===sk){b.classList.add('ok');sdone=true;document.getElementById('smsg').innerHTML='<span style="color:#0E8F63">Correct!</span>';document.getElementById('snx').style.display='inline-block'}else{b.classList.add('no');document.getElementById('smsg').innerHTML=t('Look at the top edge and try again.','Mira el borde superior e inténtalo de nuevo.')}});}
+document.getElementById('snx').onclick=spot;spot();
+
+/* ---------- tab 4: decoration ---------- */
+const PATS={
+ geo:`<svg viewBox="0 0 200 170" preserveAspectRatio="xMidYMid slice"><defs><pattern id="pg" width="50" height="50" patternUnits="userSpaceOnUse"><rect width="50" height="50" fill="#1D3E9A"/><rect x="12" y="12" width="26" height="26" fill="none" stroke="#FFD23F" stroke-width="3"/><rect x="12" y="12" width="26" height="26" fill="none" stroke="#fff" stroke-width="3" transform="rotate(45 25 25)"/><circle cx="25" cy="25" r="5" fill="#3DD6FF"/><circle cx="0" cy="0" r="6" fill="#fff"/><circle cx="50" cy="0" r="6" fill="#fff"/><circle cx="0" cy="50" r="6" fill="#fff"/><circle cx="50" cy="50" r="6" fill="#fff"/></pattern></defs><rect width="200" height="170" fill="url(#pg)"/></svg>`,
+ veg:`<svg viewBox="0 0 200 170" preserveAspectRatio="xMidYMid slice"><defs><pattern id="pv" width="60" height="60" patternUnits="userSpaceOnUse"><rect width="60" height="60" fill="#C99B5A"/><path d="M0,30 C15,0 45,0 60,30 C45,60 15,60 0,30Z" fill="none" stroke="#5B3A12" stroke-width="3"/><path d="M30,30 m-10,0 a10,10 0 1 1 10,10 a6,6 0 1 1 -6,-6" fill="none" stroke="#5B3A12" stroke-width="3" stroke-linecap="round"/><ellipse cx="8" cy="12" rx="8" ry="4" fill="#5B3A12" transform="rotate(-35 8 12)"/><ellipse cx="52" cy="48" rx="8" ry="4" fill="#5B3A12" transform="rotate(-35 52 48)"/><ellipse cx="52" cy="12" rx="8" ry="4" fill="#5B3A12" transform="rotate(35 52 12)"/></pattern></defs><rect width="200" height="170" fill="url(#pv)"/></svg>`,
+ cal:`<svg viewBox="0 0 200 170" preserveAspectRatio="xMidYMid slice"><rect width="200" height="170" fill="#13235B"/>${[0,1,2].map(i=>`<text x="100" y="${50+i*50}" text-anchor="middle" font-family="Amiri,serif" font-size="36" font-weight="700" fill="#FFD23F" direction="rtl">الأندلس</text>`).join('')}</svg>`
+};
+const DK=['geo','veg','cal'],DN={geo:['Geometric','Geométrica'],veg:['Plant (vegetal)','Vegetal'],cal:['Calligraphy (writing)','Caligráfica']};
+let dsel=null,dok=0;
+const dorder=['cal','geo','veg'];
+document.getElementById('lb').innerHTML=DK.map(k=>`<button data-k="${k}">${DN[k][0]}</button>`).join('');
+document.getElementById('dc').innerHTML=dorder.map(k=>`<button class="pat" data-k="${k}">${PATS[k]}<div class="cap">?</div></button>`).join('');
+document.querySelectorAll('#lb button').forEach(b=>b.onclick=()=>{if(b.classList.contains('done'))return;dsel=b.dataset.k;document.querySelectorAll('#lb button').forEach(x=>x.classList.toggle('pick',x===b))});
+document.querySelectorAll('.pat').forEach(p=>p.onclick=()=>{
+ if(!dsel||p.classList.contains('hit'))return;
+ if(p.dataset.k===dsel){p.classList.add('hit');p.classList.remove('miss');p.querySelector('.cap').innerHTML=t(DN[dsel][0],DN[dsel][1]);
+  const lb=document.querySelector(`#lb button[data-k="${dsel}"]`);lb.classList.add('done');lb.classList.remove('pick');dsel=null;dok++;
+  document.getElementById('dmsg').innerHTML=dok===3?'<span style="color:var(--mint)">All three matched! Now look at the walls of the Mosque of Córdoba and find them.</span>':'<span style="color:var(--mint)">Correct!</span>'}
+ else{p.classList.add('miss');setTimeout(()=>p.classList.remove('miss'),700);document.getElementById('dmsg').innerHTML='<span style="color:var(--coral)">Not this one. Try another pattern.</span>'}});
+
+/* ---------- tab 5: quiz ---------- */
+const Q=[
+ ['What was the first Muslim artistic style in the Iberian Peninsula?',['Caliphal art','Gothic art','Romanesque art'],0,'Caliphal art developed in Córdoba.','El arte califal se desarrolló en Córdoba.'],
+ ['Which arch did caliphal art take from the Hispanic tradition?',['Pointed arch','Horseshoe arch','Triumphal arch'],1,'The horseshoe arch was already used by the Visigoths.','El arco de herradura ya lo usaban los visigodos.'],
+ ['Which materials were typical?',['Gold and marble','Brick and plaster','Wood and glass'],1,'Poor materials: brick and plaster.','Materiales pobres: ladrillo y yeso.'],
+ ['What is the mihrab?',['A tower','A niche showing the direction of prayer','A fountain'],1,'The mihrab is a niche in the qibla wall.','El mihrab es un nicho en el muro de la quibla.'],
+ ['What is the minbar?',['The pulpit','The courtyard','The tower'],0,'The imam speaks from the minbar.','El imán habla desde el minbar.'],
+ ['Which tower calls people to prayer?',['The minaret','The mihrab','The qibla'],0,'The minaret is the tower for the call to prayer.','El minarete es la torre de la llamada a la oración.'],
+ ['Why did Islamic art avoid pictures to worship?',['Painters were expensive','Worshipping images was forbidden','There was no paint'],1,'Worshipping images was forbidden, so they used geometry, plants and writing.','Estaba prohibido adorar imágenes, así que usaron geometría, plantas y escritura.'],
+ ['What was very important in an Islamic garden?',['Water and plants','Statues','Sand'],0,'Water and vegetation.','El agua y la vegetación.']
+];
+const qzc=document.getElementById('qzc');let qi=0,qs=0,qt=0;
+function qzRender(){
+ if(qi>=Q.length){qzc.innerHTML=`<div class="res"><h2>Quiz finished!</h2><div class="big">${qs}/${Q.length}</div><p style="font-size:20px;font-weight:800">${qs>=7?'Art expert!':qs>=5?'Good job!':'Visit the other tabs and try again!'}</p><button class="nx" id="rs">Play again</button></div>`;
+  document.getElementById('rs').onclick=()=>{qi=0;qs=0;qzRender()};return}
+ const q=Q[qi];qt=0;
+ qzc.innerHTML=`<div class="prog"><i style="width:${qi/Q.length*100}%"></i></div><h2 style="font-size:24px;color:var(--violet)">Question ${qi+1}/${Q.length}</h2><div class="q">${q[0]}</div><div class="qo">${q[1].map((o,k)=>`<button data-k="${k}">${o}</button>`).join('')}</div><div class="ex2" id="qex"></div><div id="qnx"></div>`;
+ qzc.querySelectorAll('.qo button').forEach(b=>b.addEventListener('click',()=>{
+  const k=+b.dataset.k;qt++;
+  if(k===q[2]){b.classList.add('ok');if(qt===1)qs++;qzc.querySelectorAll('.qo button').forEach(x=>x.disabled=true);
+   document.getElementById('qex').innerHTML=`<span style="color:#0E8F63">Correct!</span> ${t(q[3],q[4])}`;
+   document.getElementById('qnx').innerHTML=`<button class="nx" id="qn">${qi<Q.length-1?'Next question':'See my result'}</button>`;
+   document.getElementById('qn').onclick=()=>{qi++;qzRender()};
+  }else{b.classList.add('no');b.disabled=true;document.getElementById('qex').innerHTML='<span style="color:#C62F3F">Try again!</span>'}
+ }));
+}
+qzRender();
+
+/* ---------- tabs and ES switch ---------- */
+function show(p){document.querySelectorAll('.panel').forEach(e=>e.classList.toggle('on',e.id===p));document.querySelectorAll('.tab').forEach(e=>e.setAttribute('aria-selected',e.dataset.p===p))}
+document.querySelectorAll('.tab').forEach(b=>b.addEventListener('click',()=>show(b.dataset.p)));
+const esb=document.getElementById('esb');
+esb.addEventListener('click',()=>{const on=!document.body.classList.contains('on-es');document.body.classList.toggle('on-es',on);esb.setAttribute('aria-pressed',on);esb.textContent='Ayuda en español: '+(on?'ON':'OFF')});
+</script>
+<script>
+(function(){
+const COLS=['#F2DDB0','#1D3E9A','#FFD23F','#19D69A','#C0392B','#FFFFFF'];
+const N=10,H=5;let g,sel=1;const $=id=>document.getElementById(id);
+function reset(){g=Array.from({length:N},()=>Array(N).fill(0))}
+function paint(r,c,v){for(const[rr,cc]of[[r,c],[r,N-1-c],[N-1-r,c],[N-1-r,N-1-c]])g[rr][cc]=v}
+function cells(s){let o='';for(let r=0;r<N;r++)for(let c=0;c<N;c++)o+=`<rect x="${c*s}" y="${r*s}" width="${s}" height="${s}" fill="${COLS[g[r][c]]}" stroke="rgba(23,18,74,.15)" stroke-width="1" data-r="${r}" data-c="${c}"/>`;return o}
+function draw(){
+ $('lp-tile').innerHTML=`<svg viewBox="0 0 400 400" role="img" aria-label="Tile editor">${cells(40)}<line x1="200" y1="0" x2="200" y2="400" stroke="#17124A" stroke-width="2" stroke-dasharray="6 6"/><line x1="0" y1="200" x2="400" y2="200" stroke="#17124A" stroke-width="2" stroke-dasharray="6 6"/></svg>`;
+ let w='';for(let i=0;i<3;i++)for(let j=0;j<3;j++)w+=`<g transform="translate(${j*100} ${i*100})">${cells(10).replace(/ data-r="\d+" data-c="\d+"/g,'').replace(/stroke="rgba\(23,18,74,.15\)" stroke-width="1"/g,'')}</g>`;
+ $('lp-wall').innerHTML=`<svg viewBox="0 0 300 300" role="img" aria-label="Repeated pattern">${w}</svg>`;
+ document.querySelectorAll('#lp-tile rect').forEach(e=>{e.onclick=()=>{const r=+e.dataset.r,c=+e.dataset.c;paint(r,c,g[r][c]===sel?0:sel);draw()}});
+}
+$('lp-sw').innerHTML=COLS.map((c,i)=>`<button style="background:${c}" data-i="${i}" class="${i===sel?'sel':''}" aria-label="Colour ${i+1}"></button>`).join('');
+document.querySelectorAll('#lp-sw button').forEach(b=>b.onclick=()=>{sel=+b.dataset.i;document.querySelectorAll('#lp-sw button').forEach(x=>x.classList.toggle('sel',x===b))});
+$('lp-cl').onclick=()=>{reset();draw()};
+$('lp-rn').onclick=()=>{reset();for(let r=0;r<H;r++)for(let c=0;c<H;c++)if(Math.random()<.55)paint(r,c,1+Math.floor(Math.random()*5));draw()};
+reset();paint(4,4,2);paint(3,4,1);paint(4,3,1);paint(3,3,3);draw();
+})();
+</script>
+</body>
+</html>
