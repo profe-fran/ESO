@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Geography & History · ESO</title>
+    <style>
+        body {
+            font-family: 'Segoe UI', system-ui, sans-serif;
+            background-color: #f1f5f9;
+            color: #1e293b;
+            margin: 0;
+            padding: 40px 20px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+        .container {
+            width: 100%;
+            max-width: 900px;
+        }
+        header {
+            text-align: center;
+            margin-bottom: 40px;
+        }
+        h1 {
+            color: #0f172a;
+            margin: 0 0 8px 0;
+            font-size: 28px;
+        }
+        .subtitle {
+            color: #64748b;
+            margin: 0;
+        }
+        /* Bloque de Curso */
+        .course-section {
+            margin-bottom: 40px;
+        }
+        .course-title {
+            font-size: 22px;
+            font-weight: 800;
+            color: #0f172a;
+            border-bottom: 3px solid #0284c7;
+            padding-bottom: 8px;
+            margin-bottom: 24px;
+            display: inline-block;
+        }
+        /* Bloque de Unidad */
+        .unit-box {
+            background: #ffffff;
+            border-radius: 16px;
+            padding: 24px;
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.07);
+            margin-bottom: 24px;
+        }
+        .unit-title {
+            font-size: 18px;
+            font-weight: 700;
+            color: #0284c7;
+            margin: 0 0 20px 0;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+        /* Cuadrícula de actividades */
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+            gap: 16px;
+        }
+        .card {
+            background: #f8fafc;
+            border: 1px solid #e2e8f0;
+            border-left: 5px solid #0284c7;
+            border-radius: 10px;
+            padding: 20px;
+            text-decoration: none;
+            color: inherit;
+            transition: transform 0.2s, box-shadow 0.2s, background-color 0.2s;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+        .card:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 15px -3px rgba(0, 0, 0, 0.1);
+            background-color: #ffffff;
+        }
+        .activity-title {
+            font-size: 18px;
+            font-weight: 700;
+            color: #0f172a;
+            margin-bottom: 6px;
+        }
+        .activity-desc {
+            font-size: 14px;
+            color: #475569;
+            margin: 0;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <header>
+            <h1>🌍 Geography & History · Interactive Resources</h1>
+            <p class="subtitle">Select a unit and activity to begin</p>
+        </header>
+
+        <!-- CURSO: 2º ESO -->
+        <section class="course-section">
+            <div class="course-title">2º ESO</div>
+
+            <!-- UNIDAD 4 -->
+            <div class="unit-box">
+                <h2 class="unit-title">Unit 4 · Al-Andalus</h2>
+                
+                <div class="grid">
+                    <!-- Archivo: city.html -->
+                    <a href="city.html" class="card">
+                        <div class="activity-title">1. The city in Al-Andalus</div>
+                        <p class="activity-desc">Interactive map, the medina, Andalusi house & quiz.</p>
+                    </a>
+
+                    <!-- Archivo: who.html -->
+                    <a href="who.html" class="card">
+                        <div class="activity-title">2. Who is who?</div>
+                        <p class="activity-desc">Interactive activity · Unit 4.</p>
+                    </a>
+                </div>
+            </div>
+            <!-- FIN UNIDAD 4 -->
+
+        </section>
+    </div>
+
+</body>
+</html>
